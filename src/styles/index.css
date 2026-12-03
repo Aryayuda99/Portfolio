@@ -18,12 +18,20 @@ body {
   overflow-x: clip;
 }
 
-/* Smooth hero headline vertical gradient matching reference design */
+/* Hero name vertical gradient */
 .hero-headline-gradient {
-  background: linear-gradient(180deg, #020207 0%, #140F3F 48%, #3829B0 78%, #4934E3 100%);
-  -webkit-background-clip: text;
+  background: linear-gradient(180deg, #000 33.65%, #4F39F6 100%);
   background-clip: text;
-  color: transparent;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Section heading vertical gradient (Tentang Saya, Tech Stack) */
+.about-title-gradient {
+  background: linear-gradient(180deg, #000 33.65%, #4F39F6 71.15%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .creative-flow-sub {

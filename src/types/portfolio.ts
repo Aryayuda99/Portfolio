@@ -19,27 +19,20 @@ export interface ProfileData {
   shortName: string;
   roleLabel: string;
   greeting: string;
-  headlineLines: string[];
+  heroName: string;
+  heroDescription: string;
   ctaLabel: string;
   ctaTarget: string;
+  secondaryCtaLabel: string;
+  secondaryCtaTarget: string;
   portraitSrc: string;
   portraitAlt: string;
   aboutTitle: string;
-  aboutBio: string;
+  aboutParagraphs: string[];
   email: string;
   contactTitle: string;
   contactSubtitle: string;
   socials: SocialLinkItem[];
-}
-
-export interface OrbConfig {
-  id: string;
-  sizeClass: string;
-  desktopPosClass: string;
-  /** Offset from section center in px for the converged-to-spread GSAP animation */
-  initialOffset: { x: number; y: number };
-  depth: number;
-  hideOnMobile?: boolean;
 }
 
 export interface CreativeFlowCardData {
@@ -51,9 +44,19 @@ export interface CreativeFlowCardData {
   offsetY: number;
 }
 
+export type TechStackId =
+  | 'html5'
+  | 'css3'
+  | 'javascript'
+  | 'react'
+  | 'mysql'
+  | 'figma'
+  | 'laravel'
+  | 'php';
+
 export interface TechStackItem {
+  id: TechStackId;
   name: string;
-  category?: string;
 }
 
 export interface ExperienceItem {

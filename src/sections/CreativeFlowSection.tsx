@@ -45,6 +45,8 @@ export function CreativeFlowSection() {
       });
     }, sectionRef);
 
+    ScrollTrigger.refresh();
+
     return () => ctx.revert();
   }, []);
 
@@ -54,7 +56,7 @@ export function CreativeFlowSection() {
       id="creative-flow"
       className="relative overflow-hidden py-24 sm:py-32 lg:py-40"
     >
-      <div className="mx-auto max-w-[1220px] px-6 lg:pr-24">
+      <div className="mx-auto max-w-[1220px] px-6 sm:px-10">
         {/* Stacked Two-Tone Heading */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}

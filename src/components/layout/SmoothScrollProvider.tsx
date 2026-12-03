@@ -65,8 +65,13 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
   }, []);
 
   const scrollTo = useCallback((target: string | number) => {
+    if (typeof target === 'string' && target.startsWith('#')) {
+      window.dispatchEvent(new CustomEvent('portfolio:force-load', { detail: target }));
+    }
+
+    const offset = target === '#hero' || target === 0 ? 0 : -72;
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset: -24 });
+      lenisRef.current.scrollTo(target, { offset });
       return;
     }
     if (typeof target === 'string') {
