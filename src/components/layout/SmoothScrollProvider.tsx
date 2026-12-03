@@ -1,0 +1,83 @@
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  type ReactNode,
+} from 'react';
+import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
+
+interface SmoothScrollContextValue {
+  scrollTo: (target: string | number) => void;
+}
+
+const SmoothScrollContext = createContext<SmoothScrollContextValue>({
+  scrollTo: () => {},
+});
+
+export function useSmoothScroll(): SmoothScrollContextValue {
+  return useContext(SmoothScrollContext);
+}
+
+interface SmoothScrollProviderProps {
+  children: ReactNode;
+}
+
+export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
+  const lenisRef = useRef<Lenis | null>(null);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    if (prefersReducedMotion) {
+      return;
+    }
+
+    const lenis = new Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      touchMultiplier: 1.5,
+    });
+
+    lenisRef.current = lenis;
+    lenis.on('scroll', ScrollTrigger.update);
+
+    const updateTick = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+
+    gsap.ticker.add(updateTick);
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      gsap.ticker.remove(updateTick);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
+
+  const scrollTo = useCallback((target: string | number) => {
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(target, { offset: -24 });
+      return;
+    }
+    if (typeof target === 'string') {
+      const el = document.querySelector(target);
+      el?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, []);
+
+  return (
+    <SmoothScrollContext.Provider value={{ scrollTo }}>
+      {children}
+    </SmoothScrollContext.Provider>
+  );
+}
