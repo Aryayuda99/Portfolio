@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" fill="none">
+  <defs>
+    <linearGradient id="da-bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4F39F6" />
+      <stop offset="100%" stop-color="#818CF8" />
+    </linearGradient>
+    <filter id="da-shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0F172B" flood-opacity="0.09" />
+    </filter>
+  </defs>
+
+  <!-- Main Analytics Card -->
+  <g filter="url(#da-shadow)">
+    <rect x="26" y="24" width="166" height="118" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" />
+  </g>
+
+  <!-- Header Skeleton -->
+  <rect x="42" y="38" width="52" height="7" rx="3.5" fill="#0B132B" />
+  <rect x="42" y="50" width="32" height="5" rx="2.5" fill="#CBD5E1" />
+
+  <!-- Ascending Bars -->
+  <rect x="44" y="96" width="18" height="32" rx="6" fill="#E2E8F0" />
+  <rect x="70" y="84" width="18" height="44" rx="6" fill="#C7D2FE" />
+  <rect x="96" y="72" width="18" height="56" rx="6" fill="#A5B4FC" />
+  <rect x="122" y="58" width="18" height="70" rx="6" fill="url(#da-bar)" />
+  <rect x="148" y="46" width="18" height="82" rx="6" fill="#0B132B" />
+
+  <!-- Trend Line Overlay -->
+  <path d="M53 86L79 74L105 63L131 48L157 36" stroke="#4F39F6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="157" cy="36" r="4" fill="#FFFFFF" stroke="#4F39F6" stroke-width="2.2" />
+
+  <!-- Floating Insight Chip -->
+  <g filter="url(#da-shadow)">
+    <rect x="150" y="106" width="64" height="42" rx="13" fill="#0B132B" />
+    <path d="M162 132L173 122L182 127L196 116" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="196" cy="116" r="3" fill="#38BDF8" />
+  </g>
+</svg>

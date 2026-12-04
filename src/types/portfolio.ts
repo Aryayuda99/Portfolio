@@ -42,6 +42,8 @@ export interface CreativeFlowCardData {
   bgColor: string;
   rotateDeg: number;
   offsetY: number;
+  imageSrc: string;
+  imageAlt: string;
 }
 
 export type TechStackId =

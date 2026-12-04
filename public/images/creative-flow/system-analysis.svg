@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" fill="none">
+  <defs>
+    <linearGradient id="sa-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4F39F6" />
+      <stop offset="100%" stop-color="#7C6AF8" />
+    </linearGradient>
+    <filter id="sa-shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0F172B" flood-opacity="0.09" />
+    </filter>
+  </defs>
+
+  <!-- Flow Canvas -->
+  <g filter="url(#sa-shadow)">
+    <rect x="26" y="24" width="188" height="126" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" />
+  </g>
+
+  <!-- Connection Paths -->
+  <path d="M72 64H106C112 64 114 68 114 74V102C114 108 118 112 124 112H154" stroke="#CBD5E1" stroke-width="2.4" stroke-linecap="round" />
+  <path d="M72 112H102C108 112 114 106 114 100V72C114 66 118 64 124 64H154" stroke="#4F39F6" stroke-width="2.4" stroke-linecap="round" />
+
+  <!-- Top-Left Node -->
+  <rect x="40" y="44" width="44" height="36" rx="10" fill="#0B132B" />
+  <rect x="50" y="57" width="24" height="4" rx="2" fill="#FFFFFF" />
+  <rect x="50" y="64" width="16" height="4" rx="2" fill="#94A3B8" />
+
+  <!-- Bottom-Left Node -->
+  <rect x="40" y="94" width="44" height="36" rx="10" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1.2" />
+  <circle cx="62" cy="112" r="8" fill="url(#sa-grad)" />
+
+  <!-- Center Hub Node -->
+  <circle cx="114" cy="88" r="14" fill="url(#sa-grad)" />
+  <circle cx="114" cy="88" r="5" fill="#FFFFFF" />
+
+  <!-- Top-Right Node -->
+  <rect x="150" y="44" width="48" height="36" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+  <rect x="160" y="56" width="28" height="5" rx="2.5" fill="#0B132B" />
+  <rect x="160" y="65" width="18" height="4" rx="2" fill="#4F39F6" />
+
+  <!-- Bottom-Right Node -->
+  <rect x="150" y="94" width="48" height="36" rx="10" fill="#0B132B" />
+  <circle cx="164" cy="112" r="5" fill="#34D399" />
+  <rect x="174" y="109" width="16" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.85" />
+</svg>
