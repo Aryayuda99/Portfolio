@@ -1,23 +1,22 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import { ArrowUpRight, Menu, Sun, X } from 'lucide-react';
 import { NAV_ITEMS } from '../../data/navigation';
-import { PROFILE_DATA } from '../../data/profile';
 import { useActiveSection } from '../../hooks/useActiveSection';
 import { useSmoothScroll } from './SmoothScrollProvider';
 
 const SECTION_IDS = NAV_ITEMS.map((item) => item.id);
 
-export function FloatingNavRail() {
+interface FloatingNavRailProps {
+  forcedActiveId?: string;
+  onNavigate?: (href: string) => void;
+}
+
+export function FloatingNavRail({ forcedActiveId, onNavigate }: FloatingNavRailProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const activeId = useActiveSection(SECTION_IDS);
+  const detectedActiveId = useActiveSection(SECTION_IDS);
+  const activeId = forcedActiveId ?? detectedActiveId;
   const { scrollTo } = useSmoothScroll();
-  const { scrollYProgress } = useScroll();
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 26,
-    restDelta: 0.001,
-  });
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -29,71 +28,84 @@ export function FloatingNavRail() {
 
   const handleNavigate = (href: string) => {
     setIsOpen(false);
+    if (onNavigate) {
+      onNavigate(href);
+      return;
+    }
     scrollTo(href);
   };
 
   return (
     <>
-      {/* Desktop Floating Right Pill Rail (matches reference-design.png) */}
-      <aside
-        aria-label="Navigasi Utama"
-        className="fixed right-5 top-1/2 z-40 hidden -translate-y-1/2 lg:flex"
-      >
-        <div className="rail-surface flex h-[430px] w-[72px] flex-col items-center justify-between rounded-[36px] border border-white/80 py-3.5">
-          {/* Top Monogram Badge */}
+      {/* Desktop Floating Top Pill Navbar */}
+      <header className="fixed inset-x-0 top-5 z-40 hidden justify-center px-6 sm:px-12 lg:flex">
+        <div className="rail-surface flex w-full max-w-[1080px] items-center justify-between rounded-full border border-white/90 bg-white/95 px-6 py-2.5 backdrop-blur-md">
+          {/* Left Portfolio Brand Text */}
           <button
             type="button"
             onClick={() => handleNavigate('#hero')}
             aria-label="Kembali ke atas"
-            className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#020207] text-base font-extrabold tracking-tight text-white transition-transform duration-200 hover:scale-105 cursor-pointer"
+            className="shrink-0 text-[15px] font-extrabold tracking-tight text-[#020207] transition-opacity duration-200 hover:opacity-75 cursor-pointer"
           >
-            {PROFILE_DATA.monogram}
+            PORTFOLIO.
           </button>
 
-          {/* Center Minimal Progress Track */}
-          <div className="relative flex flex-1 flex-col items-center justify-center py-6">
-            <div className="relative h-full w-[2px] overflow-hidden rounded-full bg-slate-200/70">
-              <motion.div
-                style={{ scaleY: smoothProgress, originY: 0 }}
-                className="h-full w-full rounded-full bg-gradient-to-b from-[#4020F6] to-[#140F3F]"
-              />
-            </div>
-          </div>
+          {/* Center Navigation Links */}
+          <nav aria-label="Navigasi Utama" className="flex items-center gap-1 xl:gap-2">
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeId === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleNavigate(item.href)}
+                  className={`relative whitespace-nowrap rounded-full px-4 py-2 font-mono text-[12.5px] transition-colors duration-200 cursor-pointer ${
+                    isActive
+                      ? 'font-semibold text-white'
+                      : 'font-medium text-[#020207] hover:bg-black/5'
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="activeDesktopNav"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-[#020207]"
+                    />
+                  )}
+                  <span className="relative z-10">{item.label}</span>
+                </button>
+              );
+            })}
+          </nav>
 
-          {/* Bottom MENU Trigger */}
-          <button
-            type="button"
-            onClick={() => setIsOpen((prev) => !prev)}
-            aria-expanded={isOpen}
-            aria-label={isOpen ? 'Tutup menu' : 'Buka menu navigasi'}
-            className="group flex flex-col items-center gap-1 rounded-2xl px-2 py-2 text-[10px] font-bold tracking-[0.18em] text-[#4020F6] transition-colors hover:bg-[#F7F9FC] cursor-pointer"
-          >
-            <span>{isOpen ? 'CLOSE' : 'MENU'}</span>
-          </button>
-        </div>
-      </aside>
-
-      {/* Mobile & Tablet Floating Top Pill Bar */}
-      <header className="fixed inset-x-0 top-4 z-40 flex justify-center px-4 lg:hidden">
-        <div className="rail-surface flex w-full max-w-md items-center justify-between rounded-full border border-white/80 px-3 py-2">
+          {/* Right Accent / Back-to-top Icon */}
           <button
             type="button"
             onClick={() => handleNavigate('#hero')}
-            className="flex items-center gap-2.5 cursor-pointer"
+            aria-label="Kembali ke beranda"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#020207] transition-colors hover:bg-black/5 cursor-pointer"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#020207] text-xs font-extrabold text-white">
-              {PROFILE_DATA.monogram}
-            </span>
-            <span className="text-xs font-bold tracking-tight text-[#140F3F]">
-              {PROFILE_DATA.shortName}
-            </span>
+            <Sun className="h-[18px] w-[18px] fill-[#020207]" />
+          </button>
+        </div>
+      </header>
+
+      {/* Mobile & Tablet Floating Top Pill Bar */}
+      <header className="fixed inset-x-0 top-4 z-40 flex justify-center px-4 lg:hidden">
+        <div className="rail-surface flex w-full max-w-md items-center justify-between rounded-full border border-white/80 bg-white/95 px-4 py-2.5 backdrop-blur-md">
+          <button
+            type="button"
+            onClick={() => handleNavigate('#hero')}
+            className="text-sm font-extrabold tracking-tight text-[#020207] cursor-pointer"
+          >
+            PORTFOLIO.
           </button>
 
           <button
             type="button"
             onClick={() => setIsOpen((prev) => !prev)}
             aria-expanded={isOpen}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#F7F9FC] px-3.5 py-2 text-[11px] font-bold tracking-[0.14em] text-[#4020F6] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#020207] px-3.5 py-1.5 text-[11px] font-bold tracking-[0.14em] text-white cursor-pointer"
           >
             <span>{isOpen ? 'CLOSE' : 'MENU'}</span>
             {isOpen ? <X className="h-3.5 w-3.5" /> : <Menu className="h-3.5 w-3.5" />}
@@ -101,7 +113,7 @@ export function FloatingNavRail() {
         </div>
       </header>
 
-      {/* Interactive Menu Drawer / Popover */}
+      {/* Interactive Menu Drawer / Popover (Mobile & Tablet) */}
       <AnimatePresence>
         {isOpen && (
           <>
@@ -110,16 +122,16 @@ export function FloatingNavRail() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsOpen(false)}
-              className="fixed inset-0 z-40 bg-[#0F172B]/20 backdrop-blur-[2px]"
+              className="fixed inset-0 z-40 bg-[#0F172B]/20 backdrop-blur-[2px] lg:hidden"
             />
 
             <motion.nav
               aria-label="Menu Section"
-              initial={{ opacity: 0, scale: 0.94, x: 16 }}
-              animate={{ opacity: 1, scale: 1, x: 0 }}
-              exit={{ opacity: 0, scale: 0.94, x: 16 }}
+              initial={{ opacity: 0, scale: 0.94, y: -12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.94, y: -12 }}
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="rail-surface fixed right-4 top-20 z-50 w-[calc(100vw-2rem)] max-w-xs rounded-[28px] border border-white p-5 lg:right-28 lg:top-1/2 lg:-translate-y-1/2"
+              className="rail-surface fixed right-4 top-20 z-50 w-[calc(100vw-2rem)] max-w-xs rounded-[28px] border border-white p-5 lg:hidden"
             >
               <div className="mb-3 flex items-center justify-between border-b border-slate-100 pb-3">
                 <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">
@@ -145,19 +157,23 @@ export function FloatingNavRail() {
                         onClick={() => handleNavigate(item.href)}
                         className={`flex w-full items-center justify-between rounded-2xl px-3.5 py-2.5 text-left text-sm font-semibold transition-all cursor-pointer ${
                           isActive
-                            ? 'bg-[#4020F6]/8 text-[#4020F6]'
-                            : 'text-[#140F3F] hover:bg-[#F7F9FC]'
+                            ? 'bg-[#020207] text-white'
+                            : 'text-[#020207] hover:bg-black/5'
                         }`}
                       >
                         <span className="flex items-center gap-3">
-                          <span className="font-mono text-[11px] text-slate-400">
+                          <span
+                            className={`font-mono text-[11px] ${
+                              isActive ? 'text-white/60' : 'text-slate-400'
+                            }`}
+                          >
                             0{idx + 1}
                           </span>
                           <span>{item.label}</span>
                         </span>
                         <ArrowUpRight
                           className={`h-4 w-4 transition-transform ${
-                            isActive ? 'text-[#4020F6]' : 'text-slate-300'
+                            isActive ? 'text-white' : 'text-slate-300'
                           }`}
                         />
                       </button>

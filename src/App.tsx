@@ -1,32 +1,303 @@
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { MotionConfig } from 'motion/react';
+import { LazySection } from './components/common/LazySection';
 import { FloatingNavRail } from './components/layout/FloatingNavRail';
-import { Footer } from './components/layout/Footer';
-import { SmoothScrollProvider } from './components/layout/SmoothScrollProvider';
-import { AboutSection } from './sections/AboutSection';
-import { ContactSection } from './sections/ContactSection';
-import { CreativeFlowSection } from './sections/CreativeFlowSection';
-import { ExperienceSection } from './sections/ExperienceSection';
+import {
+  SmoothScrollProvider,
+  useSmoothScroll,
+} from './components/layout/SmoothScrollProvider';
+import { EXPERIENCE_LIST } from './data/experience';
 import { HeroSection } from './sections/HeroSection';
-import { SkillsBentoSection } from './sections/SkillsBentoSection';
+
+const AboutSection = lazy(() =>
+  import('./sections/AboutSection').then((m) => ({ default: m.AboutSection }))
+);
+const CreativeFlowSection = lazy(() =>
+  import('./sections/CreativeFlowSection').then((m) => ({
+    default: m.CreativeFlowSection,
+  }))
+);
+const ExperienceSection = lazy(() =>
+  import('./sections/ExperienceSection').then((m) => ({
+    default: m.ExperienceSection,
+  }))
+);
+const ProjectPromptSection = lazy(() =>
+  import('./sections/ProjectPromptSection')
+);
+const ContactSection = lazy(() =>
+  import('./sections/ContactSection').then((m) => ({
+    default: m.ContactSection,
+  }))
+);
+const Footer = lazy(() =>
+  import('./components/layout/Footer').then((m) => ({ default: m.Footer }))
+);
+const TechStackPage = lazy(() => import('./pages/TechStackPage'));
+const ActivityOutputPage = lazy(() => import('./pages/ActivityOutputPage'));
+
+type RouteState =
+  | { page: 'home' }
+  | { page: 'tech-stack' }
+  | { page: 'activity-output'; activityId: string };
+
+const SECTION_ORDER = ['hero', 'about', 'creative-flow', 'experience', 'contact'];
+
+function resolveRouteFromPath(): RouteState {
+  if (typeof window === 'undefined') return { page: 'home' };
+  const cleanPath = window.location.pathname.replace(/\/+$/, '');
+
+  if (cleanPath === '/tech-stack') {
+    return { page: 'tech-stack' };
+  }
+
+  if (cleanPath.startsWith('/activities/')) {
+    const slug = cleanPath.replace('/activities/', '');
+    const matched = EXPERIENCE_LIST.find((item) => item.id === slug);
+    return {
+      page: 'activity-output',
+      activityId: matched?.id ?? EXPERIENCE_LIST[0].id,
+    };
+  }
+
+  return { page: 'home' };
+}
+
+function PortfolioShell() {
+  const [route, setRoute] = useState<RouteState>(resolveRouteFromPath);
+  const [loadedUpToIndex, setLoadedUpToIndex] = useState(0);
+  const pendingScrollRef = useRef<{
+    target: string;
+    immediate?: boolean;
+  } | null>(null);
+  const prevPageRef = useRef<RouteState['page']>(route.page);
+  const { scrollTo } = useSmoothScroll();
+
+  useEffect(() => {
+    const onPopState = () => {
+      const nextRoute = resolveRouteFromPath();
+      if (nextRoute.page === 'home' && prevPageRef.current === 'activity-output') {
+        setLoadedUpToIndex((prev) => Math.max(prev, 3));
+        pendingScrollRef.current = { target: '#experience', immediate: true };
+      } else if (
+        nextRoute.page === 'home' &&
+        prevPageRef.current === 'tech-stack'
+      ) {
+        setLoadedUpToIndex((prev) => Math.max(prev, 1));
+        pendingScrollRef.current = { target: '#about', immediate: true };
+      }
+      setRoute(nextRoute);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
+    prevPageRef.current = route.page;
+  }, [route.page]);
+
+  useEffect(() => {
+    const onForceLoad = (event: Event) => {
+      const target = (event as CustomEvent<string>).detail;
+      const targetId = target?.replace(/^#/, '');
+      const idx = SECTION_ORDER.indexOf(targetId);
+      if (idx > 0) {
+        setLoadedUpToIndex((prev) => Math.max(prev, idx));
+      }
+    };
+    window.addEventListener('portfolio:force-load', onForceLoad);
+    return () => window.removeEventListener('portfolio:force-load', onForceLoad);
+  }, []);
+
+  useEffect(() => {
+    if (route.page !== 'home' || !pendingScrollRef.current) return;
+    const { target, immediate } = pendingScrollRef.current;
+    const targetId = target.replace(/^#/, '');
+    const targetIdx = SECTION_ORDER.indexOf(targetId);
+
+    let rafId = 0;
+    let attempts = 0;
+
+    const tryScrollWhenReady = () => {
+      attempts += 1;
+      const requiredIds =
+        targetIdx > 0 ? SECTION_ORDER.slice(0, targetIdx + 1) : [targetId];
+      const allSectionsMounted = requiredIds.every(
+        (id) => document.querySelector(`section#${id}`) !== null
+      );
+
+      if (allSectionsMounted || attempts >= 90) {
+        pendingScrollRef.current = null;
+        scrollTo(target, { immediate });
+        return;
+      }
+
+      rafId = window.requestAnimationFrame(tryScrollWhenReady);
+    };
+
+    rafId = window.requestAnimationFrame(tryScrollWhenReady);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [route, scrollTo]);
+
+  const handleOpenTechStack = useCallback(() => {
+    if (window.location.pathname !== '/tech-stack') {
+      window.history.pushState({ page: 'tech-stack' }, '', '/tech-stack');
+    }
+    setRoute({ page: 'tech-stack' });
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, []);
+
+  const handleOpenActivityOutput = useCallback((activityId: string) => {
+    const nextPath = `/activities/${activityId}`;
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState(
+        { page: 'activity-output', activityId },
+        '',
+        nextPath
+      );
+    }
+    setRoute({ page: 'activity-output', activityId });
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, []);
+
+  const handleNavigate = useCallback(
+    (href: string, immediate = false) => {
+      const targetId = href.replace(/^#/, '');
+      const idx = SECTION_ORDER.indexOf(targetId);
+      if (idx > 0) {
+        setLoadedUpToIndex((prev) => Math.max(prev, idx));
+      }
+
+      if (route.page !== 'home') {
+        if (window.location.pathname !== '/') {
+          window.history.pushState({ page: 'home' }, '', '/');
+        }
+        pendingScrollRef.current = { target: href, immediate };
+        setRoute({ page: 'home' });
+        return;
+      }
+
+      scrollTo(href, { immediate });
+    },
+    [route.page, scrollTo]
+  );
+
+  const handleBackToAbout = useCallback(() => {
+    handleNavigate('#about', true);
+  }, [handleNavigate]);
+
+  const handleBackToActivities = useCallback(() => {
+    handleNavigate('#experience', true);
+  }, [handleNavigate]);
+
+  const forcedActiveNavId =
+    route.page === 'tech-stack'
+      ? 'about'
+      : route.page === 'activity-output'
+        ? 'experience'
+        : undefined;
+
+  return (
+    <div className="relative min-h-screen bg-[#FAFAFA] text-[#0F172B]">
+      <FloatingNavRail
+        forcedActiveId={forcedActiveNavId}
+        onNavigate={handleNavigate}
+      />
+
+      <main>
+        {route.page === 'tech-stack' ? (
+          <Suspense
+            fallback={
+              <div className="flex min-h-[75vh] items-center justify-center pt-32">
+                <div className="h-9 w-9 animate-spin rounded-full border-2 border-[#4F39F6]/20 border-t-[#4F39F6]" />
+              </div>
+            }
+          >
+            <TechStackPage onBack={handleBackToAbout} />
+          </Suspense>
+        ) : route.page === 'activity-output' ? (
+          <Suspense
+            fallback={
+              <div className="flex min-h-[75vh] items-center justify-center pt-32">
+                <div className="h-9 w-9 animate-spin rounded-full border-2 border-[#4F39F6]/20 border-t-[#4F39F6]" />
+              </div>
+            }
+          >
+            <ActivityOutputPage
+              activityId={route.activityId}
+              onBack={handleBackToActivities}
+            />
+          </Suspense>
+        ) : (
+          <>
+            <HeroSection />
+
+            <LazySection
+              id="about"
+              minHeightClass="min-h-[620px]"
+              forceLoad={loadedUpToIndex >= 1}
+            >
+              <AboutSection onOpenTechStack={handleOpenTechStack} />
+            </LazySection>
+
+            <LazySection
+              id="creative-flow"
+              minHeightClass="min-h-[560px]"
+              forceLoad={loadedUpToIndex >= 2}
+            >
+              <CreativeFlowSection />
+            </LazySection>
+
+            <LazySection
+              id="experience"
+              minHeightClass="min-h-[640px]"
+              forceLoad={loadedUpToIndex >= 3}
+            >
+              <ExperienceSection onSelectActivity={handleOpenActivityOutput} />
+            </LazySection>
+
+            <LazySection
+              id="project-prompt"
+              minHeightClass="min-h-[320px]"
+              forceLoad={loadedUpToIndex >= 4}
+            >
+              <ProjectPromptSection />
+            </LazySection>
+
+            <LazySection
+              id="contact"
+              minHeightClass="min-h-[420px]"
+              forceLoad={loadedUpToIndex >= 4}
+            >
+              <ContactSection />
+            </LazySection>
+          </>
+        )}
+      </main>
+
+      <LazySection
+        id="footer-shell"
+        minHeightClass="min-h-[88px]"
+        forceLoad={route.page !== 'home' || loadedUpToIndex >= 4}
+      >
+        <Footer />
+      </LazySection>
+    </div>
+  );
+}
 
 export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <SmoothScrollProvider>
-        <div className="relative min-h-screen bg-[#FAFAFA] text-[#0F172B]">
-          <FloatingNavRail />
-
-          <main>
-            <HeroSection />
-            <AboutSection />
-            <CreativeFlowSection />
-            <SkillsBentoSection />
-            <ExperienceSection />
-            <ContactSection />
-          </main>
-
-          <Footer />
-        </div>
+        <PortfolioShell />
       </SmoothScrollProvider>
     </MotionConfig>
   );

@@ -3,6 +3,8 @@
 
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-poppins: "Poppins", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-inter: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -18,16 +20,28 @@ body {
   overflow-x: clip;
 }
 
-/* Smooth hero headline vertical gradient matching reference design */
-.hero-headline-gradient {
-  background: linear-gradient(180deg, #020207 0%, #140F3F 48%, #3829B0 78%, #4934E3 100%);
-  -webkit-background-clip: text;
+/* Poppins vertical gradients (#000 33.65% -> #4F39F6 100%) */
+.hero-greeting-gradient,
+.hero-headline-gradient,
+.about-heading-gradient,
+.creative-flow-heading {
+  font-family: var(--font-poppins);
+  background: linear-gradient(180deg, #000 33.65%, #4F39F6 100%);
   background-clip: text;
-  color: transparent;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Section heading vertical gradient (71.15% stop) */
+.about-title-gradient {
+  background: linear-gradient(180deg, #000 33.65%, #4F39F6 71.15%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .creative-flow-sub {
-  background: linear-gradient(180deg, #1E165C 0%, #3829B0 100%);
+  background: linear-gradient(180deg, #1E165C 0%, #4F39F6 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

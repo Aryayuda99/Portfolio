@@ -19,52 +19,78 @@ export interface ProfileData {
   shortName: string;
   roleLabel: string;
   greeting: string;
-  headlineLines: string[];
+  heroName: string;
+  heroDescription: string;
   ctaLabel: string;
   ctaTarget: string;
+  secondaryCtaLabel: string;
+  secondaryCtaTarget: string;
   portraitSrc: string;
   portraitAlt: string;
   aboutTitle: string;
-  aboutBio: string;
+  aboutParagraphs: string[];
   email: string;
+  whatsapp: string;
+  whatsappHref: string;
   contactTitle: string;
   contactSubtitle: string;
   socials: SocialLinkItem[];
 }
 
-export interface OrbConfig {
-  id: string;
-  sizeClass: string;
-  desktopPosClass: string;
-  /** Offset from section center in px for the converged-to-spread GSAP animation */
-  initialOffset: { x: number; y: number };
-  depth: number;
-  hideOnMobile?: boolean;
-}
+export type CreativeFlowCategoryId =
+  | 'web-dev'
+  | 'ui-ux'
+  | 'graphic-design'
+  | 'data-analytics'
+  | 'system-analysis';
 
-export interface CreativeFlowCardData {
+export interface CreativeFlowProject {
   id: string;
   title: string;
-  description: string;
-  bgColor: string;
-  rotateDeg: number;
-  offsetY: number;
+  subtitle: string;
+  imageSrc: string;
+  aspectClass: 'landscape' | 'portrait' | 'square';
 }
 
+export interface CreativeFlowCategory {
+  id: CreativeFlowCategoryId;
+  label: string;
+  projects: CreativeFlowProject[];
+}
+
+export type TechStackId =
+  | 'html5'
+  | 'css3'
+  | 'javascript'
+  | 'react'
+  | 'mysql'
+  | 'figma'
+  | 'laravel'
+  | 'php';
+
 export interface TechStackItem {
+  id: TechStackId;
   name: string;
-  category?: string;
+}
+
+export interface ActivityOutputMedia {
+  title: string;
+  caption: string;
+  imageSrc: string;
+  aspectClass: 'landscape' | 'portrait' | 'square';
 }
 
 export interface ExperienceItem {
   id: string;
-  company: string;
-  employmentType: string;
-  period: string;
-  location: string;
+  date: string;
   role: string;
-  summaryQuote: string;
-  achievements: string[];
+  projectName: string;
+  description: string;
+  teamCount: string;
   techStack: string[];
-  logoMonogram: string;
+  outputs: {
+    summary: string;
+    deliverables: string[];
+    media: ActivityOutputMedia[];
+  };
 }

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" fill="none">
+  <defs>
+    <linearGradient id="gd-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4F39F6" />
+      <stop offset="100%" stop-color="#6366F1" />
+    </linearGradient>
+    <filter id="gd-shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0F172B" flood-opacity="0.09" />
+    </filter>
+  </defs>
+
+  <!-- Artboard Card -->
+  <g filter="url(#gd-shadow)">
+    <rect x="28" y="22" width="154" height="118" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" />
+  </g>
+
+  <!-- Geometric Composition & Bezier Curve -->
+  <circle cx="76" cy="72" r="24" fill="#4F39F6" fill-opacity="0.12" />
+  <circle cx="96" cy="84" r="18" fill="url(#gd-grad)" />
+  <path d="M48 110C72 64 118 118 158 52" stroke="#0B132B" stroke-width="2.4" stroke-linecap="round" />
+  <line x1="88" y1="56" x2="146" y2="56" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3 3" />
+  <circle cx="88" cy="56" r="3.5" fill="#FFFFFF" stroke="#4F39F6" stroke-width="2" />
+  <circle cx="146" cy="56" r="3.5" fill="#FFFFFF" stroke="#4F39F6" stroke-width="2" />
+  <rect x="114" y="52" width="8" height="8" rx="2" fill="#4F39F6" />
+
+  <!-- Floating Swatch Palette -->
+  <g filter="url(#gd-shadow)">
+    <rect x="140" y="92" width="72" height="58" rx="14" fill="#0B132B" />
+    <circle cx="159" cy="113" r="8" fill="#4F39F6" />
+    <circle cx="176" cy="113" r="8" fill="#38BDF8" />
+    <circle cx="193" cy="113" r="8" fill="#F8FAFC" />
+    <rect x="152" y="130" width="48" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.22" />
+  </g>
+</svg>

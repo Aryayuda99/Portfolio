@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" fill="none">
+  <defs>
+    <linearGradient id="wd-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4F39F6" />
+      <stop offset="100%" stop-color="#7C6AF8" />
+    </linearGradient>
+    <filter id="wd-shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0F172B" flood-opacity="0.09" />
+    </filter>
+  </defs>
+
+  <!-- Main Browser / Editor Window -->
+  <g filter="url(#wd-shadow)">
+    <rect x="24" y="22" width="172" height="122" rx="16" fill="#FFFFFF" />
+    <rect x="24" y="22" width="172" height="122" rx="16" stroke="#E2E8F0" stroke-width="1.2" />
+  </g>
+
+  <!-- Window Top Bar -->
+  <path d="M24 38C24 29.1634 31.1634 22 40 22H180C188.837 22 196 29.1634 196 38V48H24V38Z" fill="#0B132B" />
+  <circle cx="40" cy="35" r="3.5" fill="#FB7185" />
+  <circle cx="52" cy="35" r="3.5" fill="#FBBF24" />
+  <circle cx="64" cy="35" r="3.5" fill="#34D399" />
+  <rect x="86" y="31" width="66" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.14" />
+
+  <!-- Sidebar & Code Lines -->
+  <rect x="36" y="60" width="44" height="72" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" />
+  <rect x="43" y="70" width="28" height="5" rx="2.5" fill="#CBD5E1" />
+  <rect x="43" y="81" width="22" height="5" rx="2.5" fill="#4F39F6" fill-opacity="0.35" />
+  <rect x="43" y="92" width="30" height="5" rx="2.5" fill="#CBD5E1" />
+  <rect x="43" y="103" width="18" height="5" rx="2.5" fill="#CBD5E1" />
+
+  <rect x="90" y="64" width="42" height="6" rx="3" fill="#4F39F6" />
+  <rect x="138" y="64" width="34" height="6" rx="3" fill="#CBD5E1" />
+  <rect x="98" y="78" width="64" height="6" rx="3" fill="#0B132B" fill-opacity="0.75" />
+  <rect x="98" y="92" width="48" height="6" rx="3" fill="#94A3B8" />
+  <rect x="152" y="92" width="24" height="6" rx="3" fill="#4F39F6" fill-opacity="0.45" />
+  <rect x="90" y="106" width="56" height="6" rx="3" fill="#CBD5E1" />
+  <rect x="90" y="120" width="76" height="6" rx="3" fill="#E2E8F0" />
+
+  <!-- Floating Code Badge -->
+  <g filter="url(#wd-shadow)">
+    <rect x="156" y="104" width="60" height="48" rx="14" fill="url(#wd-accent)" />
+    <path d="M177 121L169 128L177 135" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M195 121L203 128L195 135" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M189 118L183 138" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="2.4" stroke-linecap="round" />
+  </g>
+</svg>

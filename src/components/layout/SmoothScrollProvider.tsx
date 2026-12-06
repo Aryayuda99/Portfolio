@@ -12,8 +12,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+interface ScrollOptions {
+  immediate?: boolean;
+}
+
 interface SmoothScrollContextValue {
-  scrollTo: (target: string | number) => void;
+  scrollTo: (target: string | number, options?: ScrollOptions) => void;
 }
 
 const SmoothScrollContext = createContext<SmoothScrollContextValue>({
@@ -41,9 +45,10 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
     }
 
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 0.95,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
+      wheelMultiplier: 1.05,
       touchMultiplier: 1.5,
     });
 
@@ -64,16 +69,39 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
     };
   }, []);
 
-  const scrollTo = useCallback((target: string | number) => {
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset: -24 });
-      return;
-    }
-    if (typeof target === 'string') {
-      const el = document.querySelector(target);
-      el?.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, []);
+  const scrollTo = useCallback(
+    (target: string | number, options?: ScrollOptions) => {
+      if (typeof target === 'string' && target.startsWith('#')) {
+        window.dispatchEvent(
+          new CustomEvent('portfolio:force-load', { detail: target })
+        );
+      }
+
+      const offset = target === '#hero' || target === 0 ? 0 : -72;
+      const immediate = options?.immediate ?? false;
+
+      if (lenisRef.current) {
+        lenisRef.current.resize();
+        lenisRef.current.scrollTo(target, { offset, immediate });
+        return;
+      }
+
+      if (typeof target === 'string') {
+        const el = document.querySelector(target);
+        if (el) {
+          const top =
+            el.getBoundingClientRect().top + window.scrollY + offset;
+          window.scrollTo({
+            top: Math.max(0, top),
+            behavior: immediate
+              ? ('instant' as ScrollBehavior)
+              : 'smooth',
+          });
+        }
+      }
+    },
+    []
+  );
 
   return (
     <SmoothScrollContext.Provider value={{ scrollTo }}>
