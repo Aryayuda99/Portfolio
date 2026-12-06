@@ -8,12 +8,12 @@ export const PROFILE_DATA: ProfileData = {
   greeting: 'Halo, Saya',
   heroName: 'Arya Yuda Dharma',
   heroDescription:
-    'Mengeksplorasi Ide, Mengembangkan Kreativitas, dan Menciptakan Solusi melalui Teknologi dan Desain.',
+    'Mengeksplorasi ide, mengembangkan kreativitas, dan menciptakan solusi melalui teknologi dan desain. Saya senang mempelajari hal baru, menuangkan ide menjadi karya nyata, serta menggabungkan kreativitas dan kemampuan teknis untuk membangun solusi digital yang inovatif, fungsional, dan bermakna. Bagi saya, setiap proses adalah kesempatan untuk terus belajar, bereksperimen, dan berkembang.',
   ctaLabel: 'Lihat Portofolio',
   ctaTarget: '#about',
   secondaryCtaLabel: 'Kontak Saya',
   secondaryCtaTarget: '#contact',
-  portraitSrc: '/images/hero-portrait.png',
+  portraitSrc: '/images/foto%20home.png',
   portraitAlt: 'I Gede Arya Yuda Dharma',
   aboutTitle: 'Tentang Saya',
   aboutParagraphs: [

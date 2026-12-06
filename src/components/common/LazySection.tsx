@@ -17,7 +17,7 @@ interface LazySectionProps {
 function SectionSkeleton({ minHeightClass }: { minHeightClass: string }) {
   return (
     <div
-      className={`mx-auto flex max-w-[1060px] items-center justify-center px-6 py-20 sm:px-10 ${minHeightClass}`}
+      className={`mx-auto flex w-full max-w-[1240px] items-center justify-center px-6 py-20 sm:px-12 ${minHeightClass}`}
       aria-busy="true"
       aria-label="Memuat bagian halaman"
     >

@@ -13,7 +13,7 @@ interface AboutSectionProps {
 export function AboutSection({ onOpenTechStack }: AboutSectionProps) {
   return (
     <section id="about" className="py-20 sm:py-28">
-      <div className="mx-auto max-w-[1060px] px-6 sm:px-10">
+      <div className="mx-auto w-full max-w-[1240px] px-6 sm:px-12">
         {/* Revised 2x2 Asymmetric Bento Grid */}
         <motion.div
           initial={{ opacity: 0, y: 28 }}

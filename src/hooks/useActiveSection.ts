@@ -26,7 +26,7 @@ export function useActiveSection(sectionIds: string[]): string {
           }
         },
         {
-          rootMargin: '-25% 0px -45% 0px',
+          rootMargin: '-20% 0px -35% 0px',
           threshold: [0.1, 0.25, 0.5],
         }
       );
@@ -34,7 +34,19 @@ export function useActiveSection(sectionIds: string[]): string {
       elements.forEach((el) => intersectionObserver?.observe(el));
     };
 
+    const handleScrollBottom = () => {
+      const lastId = sectionIds[sectionIds.length - 1];
+      if (!lastId) return;
+      const reachedBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 40;
+      if (reachedBottom) {
+        setActiveId(lastId);
+      }
+    };
+
     observeSections();
+    window.addEventListener('scroll', handleScrollBottom, { passive: true });
 
     // Re-attach observer whenever lazy-loaded sections mount into <main>
     const mainEl = document.querySelector('main') ?? document.body;
@@ -44,6 +56,7 @@ export function useActiveSection(sectionIds: string[]): string {
     mutationObserver.observe(mainEl, { childList: true, subtree: true });
 
     return () => {
+      window.removeEventListener('scroll', handleScrollBottom);
       mutationObserver.disconnect();
       intersectionObserver?.disconnect();
     };

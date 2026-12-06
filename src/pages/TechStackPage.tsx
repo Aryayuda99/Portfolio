@@ -13,7 +13,7 @@ export function TechStackPage({ onBack }: TechStackPageProps) {
       id="tech-stack"
       className="flex min-h-[calc(100vh-88px)] flex-col items-center justify-center pt-32 pb-24 sm:pt-36 sm:pb-28"
     >
-      <div className="mx-auto w-full max-w-[1060px] px-6 sm:px-10">
+      <div className="mx-auto w-full max-w-[1240px] px-6 sm:px-12">
         {/* Back button */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}

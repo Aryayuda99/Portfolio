@@ -56,14 +56,14 @@ export function CreativeFlowSection() {
       id="creative-flow"
       className="relative overflow-hidden py-24 sm:py-32 lg:py-40"
     >
-      <div className="mx-auto max-w-[1220px] px-6 sm:px-10">
+      <div className="mx-auto w-full max-w-[1240px] px-6 sm:px-12">
         {/* Top Row: 02 Badge + Stacked Two-Tone Heading */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto max-w-[1060px]"
+          className="relative"
         >
           <span className="mb-4 inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#020207] text-xs font-extrabold tracking-tight text-white lg:mb-0 lg:absolute lg:top-2 lg:left-0">
             02
@@ -93,7 +93,7 @@ export function CreativeFlowSection() {
             >
               <div
                 style={{ backgroundColor: card.bgColor }}
-                className="flex h-[310px] w-[204px] flex-col justify-between overflow-hidden rounded-[26px] border border-white/80 px-7 py-5 shadow-[0_18px_40px_-18px_rgba(15,23,43,0.14)] transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-4 group-hover:scale-[1.03] group-hover:shadow-[0_28px_50px_-14px_rgba(15,23,43,0.2)] xl:h-[340px] xl:w-[244px]"
+                className="flex h-[310px] w-[196px] flex-col justify-between overflow-hidden rounded-[26px] border border-white/80 px-6 py-5 shadow-[0_18px_40px_-18px_rgba(15,23,43,0.14)] transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-4 group-hover:scale-[1.03] group-hover:shadow-[0_28px_50px_-14px_rgba(15,23,43,0.2)] xl:h-[336px] xl:w-[232px]"
               >
                 <div className="flex flex-1 items-center justify-center overflow-hidden p-2">
                   <img

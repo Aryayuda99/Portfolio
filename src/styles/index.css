@@ -3,6 +3,7 @@
 
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-poppins: "Poppins", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -18,8 +19,10 @@ body {
   overflow-x: clip;
 }
 
-/* Hero name vertical gradient */
+/* Hero greeting & headline vertical gradients */
+.hero-greeting-gradient,
 .hero-headline-gradient {
+  font-family: var(--font-poppins);
   background: linear-gradient(180deg, #000 33.65%, #4F39F6 100%);
   background-clip: text;
   -webkit-background-clip: text;

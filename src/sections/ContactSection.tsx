@@ -19,7 +19,7 @@ export function ContactSection() {
 
   return (
     <section id="contact" className="pt-20 pb-28 sm:pt-28 sm:pb-36">
-      <div className="mx-auto max-w-[1140px] px-6 sm:px-10">
+      <div className="mx-auto w-full max-w-[1240px] px-6 sm:px-12">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}

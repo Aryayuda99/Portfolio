@@ -5,7 +5,7 @@ import { EXPERIENCE_LIST } from '../data/experience';
 export function ExperienceSection() {
   return (
     <section id="experience" className="py-24 sm:py-32">
-      <div className="mx-auto max-w-[1140px] px-6 sm:px-10">
+      <div className="mx-auto w-full max-w-[1240px] px-6 sm:px-12">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
