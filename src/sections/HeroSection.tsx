@@ -38,7 +38,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="font-poppins mt-1 flex h-[35px] w-full max-w-[253px] flex-col justify-center whitespace-nowrap text-[20px] font-bold leading-[65px] text-[#020207] sm:text-[24px]"
+              className="font-poppins mt-1 flex h-[35px] w-full max-w-[253px] flex-col justify-center whitespace-nowrap text-[20px] font-bold leading-[65px] text-[#020207] sm:text-[24px] dark:text-white"
             >
               {PROFILE_DATA.roleLabel}
             </motion.p>
@@ -57,7 +57,7 @@ export function HeroSection() {
                   target={social.id === 'email' ? undefined : '_blank'}
                   rel={social.id === 'email' ? undefined : 'noopener noreferrer'}
                   aria-label={social.label}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg text-[#475569] transition-all duration-200 hover:-translate-y-0.5 hover:text-[#4F39F6]"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg text-[#475569] transition-all duration-200 hover:-translate-y-0.5 hover:text-[#4F39F6] dark:text-slate-300 dark:hover:text-[#8B7CFF]"
                 >
                   <SocialIcon platform={social.id} className="h-[18px] w-[18px]" />
                 </a>
@@ -69,7 +69,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-4 max-w-[515px] text-sm leading-[1.75] text-[#475569] sm:text-[15px]"
+              className="mt-4 max-w-[515px] text-sm leading-[1.75] text-[#475569] sm:text-[15px] dark:text-slate-300"
             >
               {PROFILE_DATA.heroDescription}
             </motion.p>
@@ -84,7 +84,7 @@ export function HeroSection() {
               <button
                 type="button"
                 onClick={() => scrollTo(PROFILE_DATA.ctaTarget)}
-                className="group inline-flex items-center gap-2 rounded-full bg-[#020207] px-6 py-3 text-xs font-bold text-white shadow-[0_12px_26px_-8px_rgba(2,2,7,0.38)] transition-all duration-250 hover:-translate-y-0.5 hover:bg-[#140F3F] sm:px-7 sm:py-3.5 sm:text-sm cursor-pointer"
+                className="group inline-flex items-center gap-2 rounded-full bg-[#020207] px-6 py-3 text-xs font-bold text-white shadow-[0_12px_26px_-8px_rgba(2,2,7,0.38)] transition-all duration-250 hover:-translate-y-0.5 hover:bg-[#140F3F] sm:px-7 sm:py-3.5 sm:text-sm dark:bg-[#4F39F6] dark:shadow-[0_12px_26px_-8px_rgba(79,57,246,0.5)] dark:hover:bg-[#6350FF] cursor-pointer"
               >
                 <span>{PROFILE_DATA.ctaLabel}</span>
                 <ChevronRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -93,7 +93,7 @@ export function HeroSection() {
               <button
                 type="button"
                 onClick={() => scrollTo(PROFILE_DATA.secondaryCtaTarget)}
-                className="group inline-flex items-center gap-2 rounded-full border border-[#020207] bg-white px-6 py-3 text-xs font-bold text-[#020207] transition-all duration-250 hover:-translate-y-0.5 hover:bg-[#020207] hover:text-white sm:px-7 sm:py-3.5 sm:text-sm cursor-pointer"
+                className="group inline-flex items-center gap-2 rounded-full border border-[#020207] bg-white px-6 py-3 text-xs font-bold text-[#020207] transition-all duration-250 hover:-translate-y-0.5 hover:bg-[#020207] hover:text-white sm:px-7 sm:py-3.5 sm:text-sm dark:border-white/25 dark:bg-transparent dark:text-white dark:hover:bg-white dark:hover:text-[#020207] cursor-pointer"
               >
                 <span>{PROFILE_DATA.secondaryCtaLabel}</span>
                 <ChevronRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />

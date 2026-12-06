@@ -24,7 +24,7 @@ export function TechStackPage({ onBack }: TechStackPageProps) {
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white px-4 py-2 text-xs font-bold text-[#140F3F] shadow-sm transition-all duration-200 hover:-translate-x-0.5 hover:border-[#4F39F6]/40 hover:text-[#4F39F6] cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white px-4 py-2 text-xs font-bold text-[#140F3F] shadow-sm transition-all duration-200 hover:-translate-x-0.5 hover:border-[#4F39F6]/40 hover:text-[#4F39F6] dark:border-white/15 dark:bg-[#0F1629] dark:text-slate-100 dark:hover:border-[#8B7CFF]/50 dark:hover:text-[#A598FF] cursor-pointer"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Kembali ke Tentang Saya</span>
@@ -56,10 +56,10 @@ export function TechStackPage({ onBack }: TechStackPageProps) {
                 ease: [0.22, 1, 0.36, 1],
               }}
               whileHover={{ y: -5 }}
-              className="card-elevated card-elevated-hover flex h-[112px] w-[112px] flex-col items-center justify-center rounded-[22px] border border-slate-100/90 p-3 sm:h-[120px] sm:w-[120px]"
+              className="card-elevated card-elevated-hover flex h-[112px] w-[112px] flex-col items-center justify-center rounded-[22px] border border-slate-100/90 p-3 sm:h-[120px] sm:w-[120px] dark:border-white/10"
             >
               <TechStackIcon id={item.id} className="h-10 w-10 sm:h-11 sm:w-11" />
-              <span className="mt-2.5 text-center text-xs font-bold tracking-tight text-[#140F3F]">
+              <span className="mt-2.5 text-center text-xs font-bold tracking-tight text-[#140F3F] dark:text-slate-100">
                 {item.name}
               </span>
             </motion.div>
