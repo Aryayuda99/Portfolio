@@ -35,15 +35,25 @@ export interface ProfileData {
   socials: SocialLinkItem[];
 }
 
-export interface CreativeFlowCardData {
+export type CreativeFlowCategoryId =
+  | 'web-dev'
+  | 'ui-ux'
+  | 'graphic-design'
+  | 'data-analytics'
+  | 'system-analysis';
+
+export interface CreativeFlowProject {
   id: string;
   title: string;
-  description: string;
-  bgColor: string;
-  rotateDeg: number;
-  offsetY: number;
+  subtitle: string;
   imageSrc: string;
-  imageAlt: string;
+  aspectClass: 'landscape' | 'portrait' | 'square';
+}
+
+export interface CreativeFlowCategory {
+  id: CreativeFlowCategoryId;
+  label: string;
+  projects: CreativeFlowProject[];
 }
 
 export type TechStackId =
