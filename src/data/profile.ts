@@ -20,8 +20,10 @@ export const PROFILE_DATA: ProfileData = {
     'Saya adalah seseorang yang memiliki rasa ingin tahu tinggi dan senang mencoba hal-hal baru, terutama dalam dunia teknologi dan kreativitas.',
     'Saya menikmati proses mengeksplorasi ide, merancang pengalaman digital, mengembangkan aplikasi, hingga menganalisis bagaimana sebuah sistem dapat bekerja lebih baik.',
   ],
-  email: 'aryayuda.dev@gmail.com',
-  contactTitle: 'contact me',
+  email: 'aryayudadharma@gmail.com',
+  whatsapp: '082340107500',
+  whatsappHref: 'https://wa.me/6282340107500',
+  contactTitle: 'Contact Me',
   contactSubtitle:
     'Terbuka untuk kolaborasi, diskusi proyek digital, atau peluang baru.',
   socials: [
@@ -46,8 +48,8 @@ export const PROFILE_DATA: ProfileData = {
     {
       id: 'email',
       label: 'Email',
-      href: 'mailto:aryayuda.dev@gmail.com',
-      displayValue: 'aryayuda.dev@gmail.com',
+      href: 'mailto:aryayudadharma@gmail.com',
+      displayValue: 'aryayudadharma@gmail.com',
     },
   ],
 };

@@ -14,9 +14,16 @@ interface LazySectionProps {
   forceLoad?: boolean;
 }
 
-function SectionSkeleton({ minHeightClass }: { minHeightClass: string }) {
+function SectionSkeleton({
+  id,
+  minHeightClass,
+}: {
+  id: string;
+  minHeightClass: string;
+}) {
   return (
     <div
+      id={id}
       className={`mx-auto flex w-full max-w-[1240px] items-center justify-center px-6 py-20 sm:px-12 ${minHeightClass}`}
       aria-busy="true"
       aria-label="Memuat bagian halaman"
@@ -68,7 +75,7 @@ export function LazySection({
           observer.disconnect();
         }
       },
-      { rootMargin: '450px 0px' }
+      { rootMargin: '700px 0px' }
     );
 
     observer.observe(el);
@@ -87,7 +94,9 @@ export function LazySection({
   }
 
   return (
-    <Suspense fallback={<SectionSkeleton minHeightClass={minHeightClass} />}>
+    <Suspense
+      fallback={<SectionSkeleton id={id} minHeightClass={minHeightClass} />}
+    >
       {children}
     </Suspense>
   );

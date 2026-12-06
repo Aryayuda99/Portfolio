@@ -30,6 +30,8 @@ export interface ProfileData {
   aboutTitle: string;
   aboutParagraphs: string[];
   email: string;
+  whatsapp: string;
+  whatsappHref: string;
   contactTitle: string;
   contactSubtitle: string;
   socials: SocialLinkItem[];
@@ -71,15 +73,24 @@ export interface TechStackItem {
   name: string;
 }
 
+export interface ActivityOutputMedia {
+  title: string;
+  caption: string;
+  imageSrc: string;
+  aspectClass: 'landscape' | 'portrait' | 'square';
+}
+
 export interface ExperienceItem {
   id: string;
-  company: string;
-  employmentType: string;
-  period: string;
-  location: string;
+  date: string;
   role: string;
-  summaryQuote: string;
-  achievements: string[];
+  projectName: string;
+  description: string;
+  teamCount: string;
   techStack: string[];
-  logoMonogram: string;
+  outputs: {
+    summary: string;
+    deliverables: string[];
+    media: ActivityOutputMedia[];
+  };
 }

@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
-import { BarChart3, Maximize2, X } from 'lucide-react';
+import { useState } from 'react';
+import { BarChart3, Maximize2 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
+import { ImageLightbox } from '../components/common/ImageLightbox';
 import { CREATIVE_FLOW_CATEGORIES } from '../data/services';
 import type {
   CreativeFlowCategoryId,
@@ -15,15 +16,6 @@ export function CreativeFlowSection() {
   const currentCategory =
     CREATIVE_FLOW_CATEGORIES.find((c) => c.id === activeTab) ??
     CREATIVE_FLOW_CATEGORIES[0];
-
-  useEffect(() => {
-    if (!previewProject) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setPreviewProject(null);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [previewProject]);
 
   const gridClassName = (() => {
     const count = currentCategory.projects.length;
@@ -42,22 +34,20 @@ export function CreativeFlowSection() {
       className="relative overflow-hidden py-24 sm:py-32"
     >
       <div className="mx-auto w-full max-w-[1240px] px-6 sm:px-12">
-        {/* Top Row: 02 Badge + 128px Poppins Gradient Heading */}
+        {/* Top Header: 02 Badge + Creative Flow Title (Matching Activities) */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="relative"
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col items-start gap-4"
         >
-          <span className="mb-4 inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#020207] text-xs font-extrabold tracking-tight text-white lg:mb-0 lg:absolute lg:top-4 lg:left-0">
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#020207] text-xs font-extrabold tracking-tight text-white">
             02
           </span>
 
-          <h2 className="creative-flow-heading mx-auto w-full max-w-[683px] text-center text-[3.25rem] font-black leading-[1.02] tracking-[-0.03em] sm:text-[5rem] lg:text-[108px] lg:leading-[112px] xl:text-[128px] xl:leading-[130px]">
-            Creative
-            <br />
-            Flow
+          <h2 className="about-title-gradient font-poppins inline-block pb-1 text-[2.25rem] font-extrabold tracking-[-0.025em] sm:text-[2.75rem]">
+            Creative Flow
           </h2>
         </motion.div>
 
@@ -199,59 +189,14 @@ export function CreativeFlowSection() {
       </div>
 
       {/* Interactive Lightbox Preview Modal */}
-      <AnimatePresence>
-        {previewProject && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setPreviewProject(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B132B]/70 p-4 backdrop-blur-sm sm:p-8"
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.94, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.94, y: 12 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-4xl overflow-hidden rounded-[26px] bg-white p-4 shadow-2xl sm:p-6"
-            >
-              <div className="mb-3 flex items-center justify-between gap-4">
-                <div>
-                  <span className="inline-block rounded-full bg-[#4F39F6]/10 px-2.5 py-0.5 text-[10.5px] font-bold text-[#4F39F6]">
-                    {currentCategory.label}
-                  </span>
-                  <h3 className="mt-1 text-base font-extrabold text-[#140F3F] sm:text-lg">
-                    {previewProject.title}
-                  </h3>
-                  <p className="text-xs text-slate-500">
-                    {previewProject.subtitle}
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => setPreviewProject(null)}
-                  aria-label="Tutup pratinjau"
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition-colors hover:bg-slate-200 hover:text-[#020207] cursor-pointer"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-
-              <div className="flex max-h-[72vh] items-center justify-center overflow-hidden rounded-2xl bg-[#F8FAFC] p-2 ring-1 ring-slate-100">
-                <img
-                  src={previewProject.imageSrc}
-                  alt={previewProject.title}
-                  loading="lazy"
-                  decoding="async"
-                  className="max-h-[68vh] w-auto rounded-xl object-contain"
-                />
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <ImageLightbox
+        isOpen={Boolean(previewProject)}
+        onClose={() => setPreviewProject(null)}
+        title={previewProject?.title ?? ''}
+        subtitle={previewProject?.subtitle}
+        badge={currentCategory.label}
+        imageSrc={previewProject?.imageSrc ?? ''}
+      />
     </section>
   );
 }
