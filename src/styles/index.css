@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "./tokens.css";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-poppins: "Poppins", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
@@ -35,6 +37,23 @@ body {
 /* Section heading vertical gradient (71.15% stop) */
 .about-title-gradient {
   background: linear-gradient(180deg, #000 33.65%, #4F39F6 71.15%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dark .hero-greeting-gradient,
+.dark .hero-headline-gradient,
+.dark .about-heading-gradient,
+.dark .creative-flow-heading {
+  background: linear-gradient(180deg, #FFFFFF 33.65%, #8B7CFF 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dark .about-title-gradient {
+  background: linear-gradient(180deg, #FFFFFF 33.65%, #8B7CFF 71.15%);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;

@@ -3,7 +3,7 @@ import type { ExperienceItem } from '../types/portfolio';
 export const EXPERIENCE_LIST: ExperienceItem[] = [
   {
     id: 'sipkbs',
-    date: '11/2025',
+    date: '11/2026',
     role: 'Project Manager',
     projectName: 'Sistem Informasi Pengelolaan Keuangan Bali Sunaran (SIPKBS)',
     description:
@@ -30,12 +30,12 @@ export const EXPERIENCE_LIST: ExperienceItem[] = [
   },
   {
     id: 'anis-collection',
-    date: '08/2025',
+    date: '03/2026',
     role: 'Frontend Web Developer',
     projectName: "Ani's Collection & Bali Sunaran",
     description:
       "Pengembangan antarmuka frontend untuk dua platform web bisnis: Ani's Collection, website katalog digital untuk menampilkan sekitar 3.000 koleksi produk kerajinan dan souvenir khas Bali, serta Bali Sunaran, website profil layanan jasa yang informatif dan responsif untuk mempermudah pelanggan mengenal layanan serta memperluas jangkauan pemasaran secara digital.",
-    teamCount: '2 Member',
+    teamCount: '3 Member',
     techStack: ['JavaScript', 'React'],
     outputs: {
       summary:
@@ -63,7 +63,7 @@ export const EXPERIENCE_LIST: ExperienceItem[] = [
   },
   {
     id: 'simkom',
-    date: '06/2025',
+    date: '03/2026',
     role: 'Project Manager',
     projectName:
       'Sistem Informasi Manajemen Kegiatan Organisasi Mahasiswa (SIMKOM)',
@@ -109,12 +109,12 @@ export const EXPERIENCE_LIST: ExperienceItem[] = [
   },
   {
     id: 'simrs',
-    date: '02/2025',
+    date: '10/2025',
     role: 'Project Manager',
     projectName: 'Sistem Informasi Manajemen Rumah Sakit (SIMRS)',
     description:
       'Pengembangan sistem informasi manajemen rumah sakit yang terintegrasi guna meningkatkan efisiensi pengelolaan data dan operasional rumah sakit. Sistem dirancang untuk menghubungkan berbagai unit pelayanan, mulai dari pendaftaran pasien, rekam medis, pengelolaan tenaga medis, ketersediaan ruang rawat inap, farmasi, laboratorium, hingga keuangan dalam satu sistem terpusat. Dengan adanya integrasi tersebut, proses pengelolaan informasi diharapkan menjadi lebih efektif, akurat, dan mudah diakses oleh pihak yang berwenang.',
-    teamCount: '5 Member',
+    teamCount: '7 Member',
     techStack: ['Laravel', 'PHP', 'MySQL', 'Bootstrap', 'JavaScript'],
     outputs: {
       summary:

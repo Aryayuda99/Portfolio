@@ -14,6 +14,7 @@ import {
   useSmoothScroll,
 } from './components/layout/SmoothScrollProvider';
 import { EXPERIENCE_LIST } from './data/experience';
+import { useTheme } from './hooks/useTheme';
 import { HeroSection } from './sections/HeroSection';
 
 const AboutSection = lazy(() =>
@@ -71,6 +72,7 @@ function resolveRouteFromPath(): RouteState {
 }
 
 function PortfolioShell() {
+  const { theme, toggleTheme } = useTheme();
   const [route, setRoute] = useState<RouteState>(resolveRouteFromPath);
   const [loadedUpToIndex, setLoadedUpToIndex] = useState(0);
   const pendingScrollRef = useRef<{
@@ -205,10 +207,12 @@ function PortfolioShell() {
         : undefined;
 
   return (
-    <div className="relative min-h-screen bg-[#FAFAFA] text-[#0F172B]">
+    <div className="relative min-h-screen bg-[#FAFAFA] text-[#0F172B] transition-colors duration-300 dark:bg-[#070B16] dark:text-slate-100">
       <FloatingNavRail
         forcedActiveId={forcedActiveNavId}
         onNavigate={handleNavigate}
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
 
       <main>

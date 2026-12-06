@@ -44,32 +44,36 @@ export function ImageLightbox({
             exit={{ opacity: 0, scale: 0.94, y: 12 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-4xl overflow-hidden rounded-[26px] bg-white p-4 shadow-2xl sm:p-6"
+            className="relative w-full max-w-4xl overflow-hidden rounded-[26px] border border-slate-100 bg-white p-4 shadow-2xl sm:p-6 dark:border-white/10 dark:bg-[#0F1629]"
           >
             <div className="mb-3 flex items-center justify-between gap-4">
               <div>
                 {badge && (
-                  <span className="mb-1 inline-block rounded-full bg-[#4F39F6]/10 px-2.5 py-0.5 text-[10.5px] font-bold text-[#4F39F6]">
+                  <span className="mb-1 inline-block rounded-full bg-[#4F39F6]/10 px-2.5 py-0.5 text-[10.5px] font-bold text-[#4F39F6] dark:bg-[#4F39F6]/25 dark:text-[#A598FF]">
                     {badge}
                   </span>
                 )}
-                <h3 className="text-base font-extrabold text-[#140F3F] sm:text-lg">
+                <h3 className="text-base font-extrabold text-[#140F3F] sm:text-lg dark:text-white">
                   {title}
                 </h3>
-                {subtitle && <p className="text-xs text-slate-500">{subtitle}</p>}
+                {subtitle && (
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    {subtitle}
+                  </p>
+                )}
               </div>
 
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Tutup pratinjau"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition-colors hover:bg-slate-200 hover:text-[#020207] cursor-pointer"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition-colors hover:bg-slate-200 hover:text-[#020207] dark:bg-white/10 dark:text-slate-300 dark:hover:bg-white/20 dark:hover:text-white cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="flex max-h-[72vh] items-center justify-center overflow-hidden rounded-2xl bg-[#F8FAFC] p-2 ring-1 ring-slate-100">
+            <div className="flex max-h-[72vh] items-center justify-center overflow-hidden rounded-2xl bg-[#F8FAFC] p-2 ring-1 ring-slate-100 dark:bg-[#070B16] dark:ring-white/10">
               <img
                 src={imageSrc}
                 alt={title}
