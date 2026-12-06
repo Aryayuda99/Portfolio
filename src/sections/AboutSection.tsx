@@ -28,9 +28,10 @@ export function AboutSection({ onOpenTechStack }: AboutSectionProps) {
               01
             </span>
 
-            <h2 className="mt-4 text-[2.25rem] font-extrabold leading-[1.04] tracking-[-0.03em] sm:text-[2.75rem]">
-              <span className="block text-[#020207]">Tentang</span>
-              <span className="block text-[#3F2DE0]">Arya Yuda.</span>
+            <h2 className="about-heading-gradient mt-4 w-full max-w-[683px] text-[2.25rem] font-black leading-[1.15] tracking-[-0.02em] sm:text-[56px] sm:leading-[65px]">
+              Tentang
+              <br />
+              Arya Yuda.
             </h2>
 
             <div className="mt-5 space-y-4 text-[14.5px] leading-[1.75] text-[#0F172B]/85 sm:text-[15px]">

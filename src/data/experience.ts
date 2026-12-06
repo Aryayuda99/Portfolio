@@ -15,7 +15,7 @@ export const EXPERIENCE_LIST: ExperienceItem[] = [
         'Sistem informasi keuangan berbasis web yang terstruktur lengkap dengan autentikasi pengguna, pencatatan transaksi kas masuk/keluar, dan rekap laporan keuangan operasional.',
       deliverables: [
         'Aplikasi web manajemen transaksi & laporan keuangan (SIPKBS)',
-        'Website profil perusahaan terintegrasi untuk layanan Bali Sunaran',
+        'Modul pencatatan pemasukan, pengeluaran, serta rekap laporan kas terstruktur',
         'Skema database relasional MySQL untuk pencatatan kas dan kategori biaya',
       ],
       media: [
@@ -25,12 +25,6 @@ export const EXPERIENCE_LIST: ExperienceItem[] = [
           imageSrc: '/images/sipkbs.png',
           aspectClass: 'landscape',
         },
-        {
-          title: 'Website Bali Sunaran',
-          caption: 'Tampilan profil layanan digital usaha Bali Sunaran',
-          imageSrc: '/images/bali%20sunaran.png',
-          aspectClass: 'landscape',
-        },
       ],
     },
   },
@@ -38,24 +32,30 @@ export const EXPERIENCE_LIST: ExperienceItem[] = [
     id: 'anis-collection',
     date: '08/2025',
     role: 'Frontend Web Developer',
-    projectName: "Ani's Collection",
+    projectName: "Ani's Collection & Bali Sunaran",
     description:
-      "Pengembangan antarmuka Ani's Collection yang berfokus pada pengembangan website katalog digital untuk menampilkan sekitar 3.000 koleksi produk kerajinan dan souvenir khas Bali. Website dirancang untuk mempermudah pelanggan dan mitra bisnis dalam melihat, mencari, serta mengenali produk yang tersedia, sekaligus membantu memperluas jangkauan pemasaran melalui platform digital.",
+      "Pengembangan antarmuka frontend untuk dua platform web bisnis: Ani's Collection, website katalog digital untuk menampilkan sekitar 3.000 koleksi produk kerajinan dan souvenir khas Bali, serta Bali Sunaran, website profil layanan jasa yang informatif dan responsif untuk mempermudah pelanggan mengenal layanan serta memperluas jangkauan pemasaran secara digital.",
     teamCount: '2 Member',
     techStack: ['JavaScript', 'React'],
     outputs: {
       summary:
-        'Website katalog digital interaktif berbasis React untuk menampilkan ribuan SKU produk kerajinan khas Bali dengan navigasi kategori yang responsif.',
+        "Dua website antarmuka modern dan responsif untuk kebutuhan bisnis digital: katalog ribuan produk kerajinan Ani's Collection dan profil layanan usaha Bali Sunaran.",
       deliverables: [
-        'Antarmuka katalog produk responsif untuk 3.000+ koleksi kerajinan',
-        'Fitur pencarian dan pengelompokan produk untuk pelanggan & mitra bisnis',
-        'Desain visual editorial yang menonjolkan identitas kerajinan khas Bali',
+        "Antarmuka katalog produk responsif untuk 3.000+ koleksi kerajinan Ani's Collection",
+        'Website profil perusahaan & layanan digital Bali Sunaran yang informatif dan mudah diakses',
+        'Struktur navigasi, pencarian produk, dan tampilan visual yang optimal di berbagai perangkat',
       ],
       media: [
         {
           title: "Website Katalog Ani's Collection",
           caption: 'Tampilan hero & katalog digital Authentic Balinese Handicrafts',
           imageSrc: "/images/ani's%20collection.png",
+          aspectClass: 'landscape',
+        },
+        {
+          title: 'Website Bali Sunaran',
+          caption: 'Tampilan profil layanan digital usaha Bali Sunaran',
+          imageSrc: '/images/bali%20sunaran.png',
           aspectClass: 'landscape',
         },
       ],
@@ -118,13 +118,22 @@ export const EXPERIENCE_LIST: ExperienceItem[] = [
     techStack: ['Laravel', 'PHP', 'MySQL', 'Bootstrap', 'JavaScript'],
     outputs: {
       summary:
-        'Arsitektur dan prototipe sistem informasi rumah sakit terpadu yang menghubungkan modul pendaftaran, rekam medis, rawat inap, farmasi, laboratorium, dan keuangan.',
+        'Dokumen spesifikasi kebutuhan serta arsitektur sistem informasi rumah sakit terpadu yang menghubungkan modul pendaftaran, rekam medis, rawat inap, farmasi, laboratorium, dan keuangan.',
       deliverables: [
+        'Dokumen Software Requirements Specification (SRS) SIMRS',
         'Alur integrasi data lintas unit pelayanan (Pendaftaran, Rekam Medis, Rawat Inap)',
         'Modul pengelolaan farmasi, laboratorium, dan administrasi keuangan terpusat',
         'Rancangan hak akses berbasis peran untuk tenaga medis dan pihak berwenang',
       ],
-      media: [],
+      media: [
+        {
+          title: 'Dokumen SRS SIMRS',
+          caption:
+            'Software Requirements Specification Sistem Informasi Manajemen Rumah Sakit',
+          imageSrc: '/images/SRS%20SIMRS.png',
+          aspectClass: 'portrait',
+        },
+      ],
     },
   },
 ];

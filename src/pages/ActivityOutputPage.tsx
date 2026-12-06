@@ -131,7 +131,10 @@ export function ActivityOutputPage({
                 <div
                   className={`grid gap-4 ${
                     selectedActivity.outputs.media.length === 1
-                      ? 'grid-cols-1'
+                      ? selectedActivity.outputs.media[0]?.aspectClass ===
+                        'portrait'
+                        ? 'mx-auto max-w-[360px] grid-cols-1'
+                        : 'grid-cols-1'
                       : 'grid-cols-1 sm:grid-cols-2'
                   }`}
                 >

@@ -152,10 +152,10 @@ export function CreativeFlowSection() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.32, delay: idx * 0.05 }}
                         onClick={() => setPreviewProject(project)}
-                        className="card-elevated card-elevated-hover group flex flex-col overflow-hidden rounded-[22px] border border-slate-100/90 p-3 text-left cursor-pointer"
+                        className="card-elevated card-elevated-hover group flex h-full flex-col overflow-hidden rounded-[22px] border border-slate-100/90 p-3 text-left cursor-pointer"
                       >
                         <div
-                          className={`relative w-full overflow-hidden rounded-2xl bg-[#F8FAFC] ring-1 ring-slate-100 ${frameAspectClass}`}
+                          className={`relative w-full shrink-0 overflow-hidden rounded-2xl bg-[#F8FAFC] ring-1 ring-slate-100 ${frameAspectClass}`}
                         >
                           <img
                             src={project.imageSrc}
@@ -170,11 +170,11 @@ export function CreativeFlowSection() {
                           </span>
                         </div>
 
-                        <div className="px-1.5 pt-3 pb-1">
+                        <div className="flex flex-1 flex-col px-1.5 pt-3 pb-1">
                           <h3 className="text-sm font-bold tracking-tight text-[#140F3F] transition-colors group-hover:text-[#4F39F6]">
                             {project.title}
                           </h3>
-                          <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-slate-500">
+                          <p className="mt-1 text-xs leading-relaxed text-slate-500">
                             {project.subtitle}
                           </p>
                         </div>

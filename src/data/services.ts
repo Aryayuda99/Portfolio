@@ -8,28 +8,32 @@ export const CREATIVE_FLOW_CATEGORIES: CreativeFlowCategory[] = [
       {
         id: 'simkom-web',
         title: 'SIMKOM',
-        subtitle: 'Sistem Informasi Manajemen Kegiatan Mahasiswa',
+        subtitle:
+          'Portal web pengelolaan administrasi, data kegiatan, dan informasi organisasi mahasiswa.',
         imageSrc: '/images/simkom.png',
         aspectClass: 'landscape',
       },
       {
         id: 'anis-collection',
         title: "Ani's Collection",
-        subtitle: 'Website Katalog Authentic Balinese Handicrafts',
+        subtitle:
+          'Website katalog digital untuk menampilkan 3.000+ produk kerajinan khas Bali.',
         imageSrc: "/images/ani's%20collection.png",
         aspectClass: 'landscape',
       },
       {
         id: 'bali-sunaran-web',
         title: 'Bali Sunaran',
-        subtitle: 'Company Profile & Layanan Bisnis Digital',
+        subtitle:
+          'Website profil usaha dan informasi layanan jasa kuras limbah Bali Sunaran.',
         imageSrc: '/images/bali%20sunaran.png',
         aspectClass: 'landscape',
       },
       {
         id: 'sipkbs-web',
         title: 'SIPKBS',
-        subtitle: 'Sistem Informasi Pengelolaan Keuangan Usaha',
+        subtitle:
+          'Sistem web pencatatan kas, transaksi, dan laporan keuangan usaha Bali Sunaran.',
         imageSrc: '/images/sipkbs.png',
         aspectClass: 'landscape',
       },
@@ -42,21 +46,24 @@ export const CREATIVE_FLOW_CATEGORIES: CreativeFlowCategory[] = [
       {
         id: 'uiux-bali-sunaran',
         title: 'Bali Sunaran',
-        subtitle: 'Desain Landing Page & Alur Layanan',
+        subtitle:
+          'Desain web landing page, informasi layanan, dan alur pemesanan jasa.',
         imageSrc: '/images/uiux%20bali%20sunaran.png',
-        aspectClass: 'portrait',
+        aspectClass: 'square',
       },
       {
         id: 'uiux-mindflow',
         title: 'MindFlow',
-        subtitle: 'Eksplorasi Mobile App Kesehatan Mental',
+        subtitle:
+          'Desain aplikasi mobile untuk tracking goals, streak, dan afirmasi harian.',
         imageSrc: '/images/uiux%20mindflow.png',
         aspectClass: 'square',
       },
       {
         id: 'uiux-valubin',
         title: 'Valubin',
-        subtitle: 'Design System & Antarmuka Aplikasi Digital',
+        subtitle:
+          'Desain aplikasi daur ulang pintar berbasis scan QR, gamifikasi, dan reward.',
         imageSrc: '/images/uiux%20valubin.png',
         aspectClass: 'square',
       },
@@ -69,7 +76,7 @@ export const CREATIVE_FLOW_CATEGORIES: CreativeFlowCategory[] = [
       {
         id: 'dsign-logo',
         title: 'D-SIGN',
-        subtitle: 'Identitas Visual & Desain Logo',
+        subtitle: 'Desain logo dan identitas visual untuk brand kreatif D-SIGN.',
         imageSrc: '/images/dsign.png',
         aspectClass: 'square',
       },
@@ -87,22 +94,33 @@ export const CREATIVE_FLOW_CATEGORIES: CreativeFlowCategory[] = [
       {
         id: 'dppl-simkom',
         title: 'DPPL SIMKOM',
-        subtitle: 'Dokumen Perancangan Perangkat Lunak',
+        subtitle:
+          'Dokumen perancangan arsitektur, database, dan antarmuka sistem SIMKOM.',
         imageSrc: '/images/dppl%20simkom.png',
         aspectClass: 'portrait',
       },
       {
         id: 'skpl-simkom',
         title: 'SKPL SIMKOM',
-        subtitle: 'Spesifikasi Kebutuhan Perangkat Lunak',
+        subtitle:
+          'Dokumen spesifikasi kebutuhan fungsional dan non-fungsional sistem SIMKOM.',
         imageSrc: '/images/skpl%20simkom.png',
         aspectClass: 'portrait',
       },
       {
         id: 'pdhupl-simkom',
         title: 'PDHUPL SIMKOM',
-        subtitle: 'Perencanaan & Dokumen Pengujian Perangkat Lunak',
+        subtitle:
+          'Dokumen perencanaan skenario dan hasil uji kelayakan sistem SIMKOM.',
         imageSrc: '/images/pdhupl%20simkom.png',
+        aspectClass: 'portrait',
+      },
+      {
+        id: 'srs-simrs',
+        title: 'SRS SIMRS',
+        subtitle:
+          'Dokumen analisis kebutuhan dan integrasi unit sistem manajemen rumah sakit.',
+        imageSrc: '/images/SRS%20SIMRS.png',
         aspectClass: 'portrait',
       },
     ],

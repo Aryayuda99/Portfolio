@@ -6,9 +6,10 @@ import {
   useRef,
   useState,
 } from 'react';
-import { MotionConfig } from 'motion/react';
+import { MotionConfig, AnimatePresence } from 'motion/react';
 import { LazySection } from './components/common/LazySection';
 import { FloatingNavRail } from './components/layout/FloatingNavRail';
+import { LoadingScreen } from './components/layout/LoadingScreen';
 import {
   SmoothScrollProvider,
   useSmoothScroll,
@@ -294,9 +295,17 @@ function PortfolioShell() {
 }
 
 export function App() {
+  const [isLoading, setIsLoading] = useState(true);
+  const handleLoadingComplete = useCallback(() => {
+    setIsLoading(false);
+  }, []);
+
   return (
     <MotionConfig reducedMotion="user">
       <SmoothScrollProvider>
+        <AnimatePresence>
+          {isLoading && <LoadingScreen onComplete={handleLoadingComplete} />}
+        </AnimatePresence>
         <PortfolioShell />
       </SmoothScrollProvider>
     </MotionConfig>
