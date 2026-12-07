@@ -76,8 +76,12 @@ function PortfolioShell() {
   const { theme, toggleTheme } = useTheme();
   const [route, setRoute] = useState<RouteState>(resolveRouteFromPath);
   const [loadedUpToIndex, setLoadedUpToIndex] = useState(0);
+  const [showAllActivities, setShowAllActivities] = useState(false);
+  const savedActivityScrollYRef = useRef<number | null>(null);
+  const savedTechStackScrollYRef = useRef<number | null>(null);
   const pendingScrollRef = useRef<{
-    target: string;
+    target: string | number;
+    requiredSectionId?: string;
     immediate?: boolean;
   } | null>(null);
   const prevPageRef = useRef<RouteState['page']>(route.page);
@@ -88,13 +92,21 @@ function PortfolioShell() {
       const nextRoute = resolveRouteFromPath();
       if (nextRoute.page === 'home' && prevPageRef.current === 'activity-output') {
         setLoadedUpToIndex((prev) => Math.max(prev, 3));
-        pendingScrollRef.current = { target: '#experience', immediate: true };
+        pendingScrollRef.current = {
+          target: savedActivityScrollYRef.current ?? '#experience',
+          requiredSectionId: 'experience',
+          immediate: true,
+        };
       } else if (
         nextRoute.page === 'home' &&
         prevPageRef.current === 'tech-stack'
       ) {
         setLoadedUpToIndex((prev) => Math.max(prev, 1));
-        pendingScrollRef.current = { target: '#about', immediate: true };
+        pendingScrollRef.current = {
+          target: savedTechStackScrollYRef.current ?? '#about',
+          requiredSectionId: 'about',
+          immediate: true,
+        };
       }
       setRoute(nextRoute);
     };
@@ -121,8 +133,10 @@ function PortfolioShell() {
 
   useEffect(() => {
     if (route.page !== 'home' || !pendingScrollRef.current) return;
-    const { target, immediate } = pendingScrollRef.current;
-    const targetId = target.replace(/^#/, '');
+    const { target, requiredSectionId, immediate } = pendingScrollRef.current;
+    const targetId =
+      requiredSectionId ??
+      (typeof target === 'string' ? target.replace(/^#/, '') : 'hero');
     const targetIdx = SECTION_ORDER.indexOf(targetId);
 
     let rafId = 0;
@@ -150,6 +164,7 @@ function PortfolioShell() {
   }, [route, scrollTo]);
 
   const handleOpenTechStack = useCallback(() => {
+    savedTechStackScrollYRef.current = window.scrollY;
     if (window.location.pathname !== '/tech-stack') {
       window.history.pushState({ page: 'tech-stack' }, '', '/tech-stack');
     }
@@ -158,6 +173,7 @@ function PortfolioShell() {
   }, []);
 
   const handleOpenActivityOutput = useCallback((activityId: string) => {
+    savedActivityScrollYRef.current = window.scrollY;
     const nextPath = `/activities/${activityId}`;
     if (window.location.pathname !== nextPath) {
       window.history.pushState(
@@ -193,12 +209,30 @@ function PortfolioShell() {
   );
 
   const handleBackToAbout = useCallback(() => {
-    handleNavigate('#about', true);
-  }, [handleNavigate]);
+    setLoadedUpToIndex((prev) => Math.max(prev, 1));
+    if (window.location.pathname !== '/') {
+      window.history.pushState({ page: 'home' }, '', '/');
+    }
+    pendingScrollRef.current = {
+      target: savedTechStackScrollYRef.current ?? '#about',
+      requiredSectionId: 'about',
+      immediate: true,
+    };
+    setRoute({ page: 'home' });
+  }, []);
 
   const handleBackToActivities = useCallback(() => {
-    handleNavigate('#experience', true);
-  }, [handleNavigate]);
+    setLoadedUpToIndex((prev) => Math.max(prev, 3));
+    if (window.location.pathname !== '/') {
+      window.history.pushState({ page: 'home' }, '', '/');
+    }
+    pendingScrollRef.current = {
+      target: savedActivityScrollYRef.current ?? '#experience',
+      requiredSectionId: 'experience',
+      immediate: true,
+    };
+    setRoute({ page: 'home' });
+  }, []);
 
   const forcedActiveNavId =
     route.page === 'tech-stack'
@@ -265,7 +299,11 @@ function PortfolioShell() {
               minHeightClass="min-h-[640px]"
               forceLoad={loadedUpToIndex >= 3}
             >
-              <ExperienceSection onSelectActivity={handleOpenActivityOutput} />
+              <ExperienceSection
+                onSelectActivity={handleOpenActivityOutput}
+                showAll={showAllActivities}
+                onToggleShowAll={() => setShowAllActivities((prev) => !prev)}
+              />
             </LazySection>
 
             <LazySection

@@ -13,10 +13,25 @@ const INITIAL_VISIBLE_COUNT = 3;
 
 interface ExperienceSectionProps {
   onSelectActivity?: (id: string) => void;
+  showAll?: boolean;
+  onToggleShowAll?: () => void;
 }
 
-export function ExperienceSection({ onSelectActivity }: ExperienceSectionProps) {
-  const [showAll, setShowAll] = useState(false);
+export function ExperienceSection({
+  onSelectActivity,
+  showAll: controlledShowAll,
+  onToggleShowAll,
+}: ExperienceSectionProps) {
+  const [internalShowAll, setInternalShowAll] = useState(false);
+  const showAll = controlledShowAll ?? internalShowAll;
+
+  const handleToggleShowAll = () => {
+    if (onToggleShowAll) {
+      onToggleShowAll();
+      return;
+    }
+    setInternalShowAll((prev) => !prev);
+  };
 
   const visibleActivities = showAll
     ? EXPERIENCE_LIST
@@ -171,7 +186,7 @@ export function ExperienceSection({ onSelectActivity }: ExperienceSectionProps) 
           <div className="mt-10 flex justify-center">
             <button
               type="button"
-              onClick={() => setShowAll((prev) => !prev)}
+              onClick={handleToggleShowAll}
               className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-6 py-2.5 text-xs font-bold text-[#140F3F] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#4F39F6]/40 hover:text-[#4F39F6] dark:border-white/15 dark:bg-[#0F1629] dark:text-slate-100 dark:hover:border-[#8B7CFF]/50 dark:hover:text-[#A598FF] cursor-pointer"
             >
               <span>{showAll ? 'Show Less' : 'Show More'}</span>

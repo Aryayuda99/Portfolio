@@ -77,12 +77,21 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
         );
       }
 
-      const offset = target === '#hero' || target === 0 ? 0 : -72;
+      const offset =
+        typeof target === 'number' || target === '#hero' ? 0 : -72;
       const immediate = options?.immediate ?? false;
 
       if (lenisRef.current) {
         lenisRef.current.resize();
         lenisRef.current.scrollTo(target, { offset, immediate });
+        return;
+      }
+
+      if (typeof target === 'number') {
+        window.scrollTo({
+          top: Math.max(0, target),
+          behavior: immediate ? ('instant' as ScrollBehavior) : 'smooth',
+        });
         return;
       }
 
