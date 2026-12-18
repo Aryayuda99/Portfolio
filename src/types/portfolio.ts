@@ -47,9 +47,18 @@ export type CreativeFlowCategoryId =
 export interface CreativeFlowProject {
   id: string;
   title: string;
+  fullTitle?: string;
   subtitle: string;
+  description: string;
+  date?: string;
+  role?: string;
+  deliverables: string[];
+  techStack: string[];
   imageSrc: string;
+  mediaTitle?: string;
   aspectClass: 'landscape' | 'portrait' | 'square';
+  visitUrl?: string;
+  visitLabel?: string;
 }
 
 export interface CreativeFlowCategory {
