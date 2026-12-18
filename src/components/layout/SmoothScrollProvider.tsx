@@ -7,10 +7,6 @@ import {
   type ReactNode,
 } from 'react';
 import Lenis from 'lenis';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface ScrollOptions {
   immediate?: boolean;
@@ -39,31 +35,31 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     ).matches;
+    const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
 
-    if (prefersReducedMotion) {
+    // Native touch scrolling is faster & smoother on mobile/touch devices
+    if (prefersReducedMotion || isCoarsePointer) {
       return;
     }
 
     const lenis = new Lenis({
-      duration: 0.95,
+      duration: 0.9,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       wheelMultiplier: 1.05,
-      touchMultiplier: 1.5,
     });
 
     lenisRef.current = lenis;
-    lenis.on('scroll', ScrollTrigger.update);
 
-    const updateTick = (time: number) => {
-      lenis.raf(time * 1000);
+    let rafId = 0;
+    const raf = (time: number) => {
+      lenis.raf(time);
+      rafId = window.requestAnimationFrame(raf);
     };
-
-    gsap.ticker.add(updateTick);
-    gsap.ticker.lagSmoothing(0);
+    rafId = window.requestAnimationFrame(raf);
 
     return () => {
-      gsap.ticker.remove(updateTick);
+      window.cancelAnimationFrame(rafId);
       lenis.destroy();
       lenisRef.current = null;
     };

@@ -22,7 +22,7 @@ export const EXPERIENCE_LIST: ExperienceItem[] = [
         {
           title: 'Aplikasi Keuangan SIPKBS',
           caption: 'Halaman autentikasi & dashboard sistem pengelolaan keuangan usaha',
-          imageSrc: '/images/sipkbs.png',
+          imageSrc: '/images/sipkbs.jpg',
           aspectClass: 'landscape',
         },
       ],
@@ -49,13 +49,13 @@ export const EXPERIENCE_LIST: ExperienceItem[] = [
         {
           title: "Website Katalog Ani's Collection",
           caption: 'Tampilan hero & katalog digital Authentic Balinese Handicrafts',
-          imageSrc: "/images/ani's%20collection.png",
+          imageSrc: "/images/ani's%20collection.jpg",
           aspectClass: 'landscape',
         },
         {
           title: 'Website Bali Sunaran',
           caption: 'Tampilan profil layanan digital usaha Bali Sunaran',
-          imageSrc: '/images/bali%20sunaran.png',
+          imageSrc: '/images/bali%20sunaran.jpg',
           aspectClass: 'landscape',
         },
       ],
@@ -83,7 +83,7 @@ export const EXPERIENCE_LIST: ExperienceItem[] = [
         {
           title: 'Aplikasi Web SIMKOM',
           caption: 'Portal masuk & sistem manajemen kegiatan organisasi mahasiswa',
-          imageSrc: '/images/simkom.png',
+          imageSrc: '/images/simkom.jpg',
           aspectClass: 'landscape',
         },
         {

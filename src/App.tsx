@@ -242,16 +242,11 @@ function PortfolioShell() {
 
   return (
     <div className="relative min-h-screen bg-[#F4F6FB] text-[#0F172B] transition-colors duration-300 dark:bg-[#060A15] dark:text-slate-100">
-      {/* Ambient Liquid Glass Refraction Backdrop */}
+      {/* Lightweight GPU-Friendly Ambient Liquid Glass Backdrop (No Blur Filters) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
-      >
-        <div className="absolute -top-[16%] -left-[10%] h-[520px] w-[520px] rounded-full bg-[#4F39F6]/[0.11] blur-[110px] dark:bg-[#4F39F6]/[0.2]" />
-        <div className="absolute top-[24%] -right-[12%] h-[540px] w-[540px] rounded-full bg-[#38BDF8]/[0.12] blur-[120px] dark:bg-[#38BDF8]/[0.12]" />
-        <div className="absolute top-[58%] left-[12%] h-[460px] w-[460px] rounded-full bg-[#A855F7]/[0.1] blur-[120px] dark:bg-[#7C3AED]/[0.16]" />
-        <div className="absolute -bottom-[14%] right-[16%] h-[500px] w-[500px] rounded-full bg-[#6366F1]/[0.11] blur-[120px] dark:bg-[#4F39F6]/[0.18]" />
-      </div>
+        className="ambient-glass-bg pointer-events-none fixed inset-0 z-0"
+      />
 
       <FloatingNavRail
         forcedActiveId={forcedActiveNavId}

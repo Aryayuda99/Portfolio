@@ -92,14 +92,14 @@ export function CreativeFlowSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-10 flex justify-center sm:mt-12"
+          className="mt-10 flex w-full justify-center sm:mt-12"
         >
           <div
             role="tablist"
             aria-label="Kategori Creative Flow"
             onMouseMove={updateGlassGlint}
             onMouseLeave={() => setHoveredTab(null)}
-            className="glass-well group/tabs relative inline-flex max-w-full flex-wrap items-center justify-center gap-1 overflow-hidden rounded-full p-1.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.85),0_12px_28px_-12px_rgba(15,23,43,0.12)] transition-all duration-300 hover:border-white/90 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_18px_36px_-12px_rgba(79,57,246,0.16)] dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.12),0_14px_32px_-12px_rgba(0,0,0,0.55)] dark:hover:border-white/20"
+            className="glass-well group/tabs relative inline-flex w-full max-w-full flex-wrap items-center justify-center gap-1.5 overflow-hidden rounded-[24px] p-2 shadow-[inset_0_1px_1px_rgba(255,255,255,0.85),0_12px_28px_-12px_rgba(15,23,43,0.12)] transition-all duration-300 hover:border-white/90 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_18px_36px_-12px_rgba(79,57,246,0.16)] sm:w-auto lg:flex-nowrap lg:gap-1 lg:rounded-full lg:p-1.5 dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.12),0_14px_32px_-12px_rgba(0,0,0,0.55)] dark:hover:border-white/20"
           >
             <span
               aria-hidden="true"
@@ -124,7 +124,7 @@ export function CreativeFlowSection() {
                   onMouseEnter={() => setHoveredTab(category.id)}
                   onFocus={() => setHoveredTab(category.id)}
                   onBlur={() => setHoveredTab(null)}
-                  className={`relative z-10 inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-semibold transition-colors duration-200 sm:text-[13px] cursor-pointer ${
+                  className={`relative z-10 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold transition-colors duration-200 sm:gap-2 sm:px-4 sm:py-2.5 sm:text-[13px] cursor-pointer ${
                     isSelected
                       ? 'text-white dark:text-[#020207]'
                       : isHovered
@@ -400,7 +400,6 @@ export function CreativeFlowSection() {
                             <img
                               src={project.imageSrc}
                               alt={project.title}
-                              loading="lazy"
                               decoding="async"
                               className={`h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] ${imageFitClass}`}
                             />

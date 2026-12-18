@@ -111,7 +111,9 @@ export function HeroSection() {
             <img
               src={PROFILE_DATA.portraitSrc}
               alt={PROFILE_DATA.portraitAlt}
-              loading="lazy"
+              width={423}
+              height={482}
+              fetchPriority="high"
               decoding="async"
               className="h-auto w-full object-contain transition-transform duration-700 hover:scale-[1.02]"
             />

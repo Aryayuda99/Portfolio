@@ -5,7 +5,6 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 interface LazySectionProps {
   id: string;
@@ -53,12 +52,7 @@ export function LazySection({
   }, [forceLoad]);
 
   useEffect(() => {
-    if (shouldRender) {
-      const timer = window.setTimeout(() => {
-        ScrollTrigger.refresh();
-      }, 80);
-      return () => window.clearTimeout(timer);
-    }
+    if (shouldRender) return;
 
     const el = placeholderRef.current;
     if (!el) return;
@@ -75,7 +69,7 @@ export function LazySection({
           observer.disconnect();
         }
       },
-      { rootMargin: '700px 0px' }
+      { rootMargin: '500px 0px' }
     );
 
     observer.observe(el);

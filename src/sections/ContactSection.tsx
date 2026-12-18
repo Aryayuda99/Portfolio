@@ -75,22 +75,22 @@ export function ContactSection() {
                 </div>
               </div>
 
-              <div className="flex w-full items-center gap-2.5 sm:w-auto">
+              <div className="flex w-full items-center gap-2 sm:w-auto sm:gap-2.5">
                 <button
                   type="button"
                   onClick={() => handleCopy(PROFILE_DATA.whatsapp, 'whatsapp')}
-                  className="glass-control inline-flex flex-1 items-center justify-center gap-2 rounded-full px-4 py-2.5 text-xs font-bold text-[#140F3F] hover:text-[#4F39F6] sm:flex-none dark:text-slate-200 dark:hover:text-[#A598FF] cursor-pointer"
+                  className="glass-control inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2.5 text-xs font-bold text-[#140F3F] hover:text-[#4F39F6] sm:flex-none sm:gap-2 sm:px-4 dark:text-slate-200 dark:hover:text-[#A598FF] cursor-pointer"
                 >
                   {copiedField === 'whatsapp' ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                      <Check className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
                       <span className="text-emerald-600 dark:text-emerald-400">
                         Tersalin
                       </span>
                     </>
                   ) : (
                     <>
-                      <Copy className="h-3.5 w-3.5" />
+                      <Copy className="h-3.5 w-3.5 shrink-0" />
                       <span>Salin Nomor</span>
                     </>
                   )}
@@ -100,10 +100,10 @@ export function ContactSection() {
                   href={PROFILE_DATA.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#020207] px-5 py-2.5 text-xs font-bold text-white transition-all hover:bg-[#140F3F] sm:flex-none dark:bg-[#4F39F6] dark:hover:bg-[#6350FF]"
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#020207] px-3.5 py-2.5 text-xs font-bold text-white transition-all hover:bg-[#140F3F] sm:flex-none sm:px-5 dark:bg-[#4F39F6] dark:hover:bg-[#6350FF]"
                 >
                   <span>Chat WhatsApp</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
                 </a>
               </div>
             </div>
@@ -135,22 +135,22 @@ export function ContactSection() {
                 </div>
               </div>
 
-              <div className="flex w-full items-center gap-2.5 sm:w-auto">
+              <div className="flex w-full items-center gap-2 sm:w-auto sm:gap-2.5">
                 <button
                   type="button"
                   onClick={() => handleCopy(PROFILE_DATA.email, 'email')}
-                  className="glass-control inline-flex flex-1 items-center justify-center gap-2 rounded-full px-4 py-2.5 text-xs font-bold text-[#140F3F] hover:text-[#4F39F6] sm:flex-none dark:text-slate-200 dark:hover:text-[#A598FF] cursor-pointer"
+                  className="glass-control inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2.5 text-xs font-bold text-[#140F3F] hover:text-[#4F39F6] sm:flex-none sm:gap-2 sm:px-4 dark:text-slate-200 dark:hover:text-[#A598FF] cursor-pointer"
                 >
                   {copiedField === 'email' ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                      <Check className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
                       <span className="text-emerald-600 dark:text-emerald-400">
                         Tersalin
                       </span>
                     </>
                   ) : (
                     <>
-                      <Copy className="h-3.5 w-3.5" />
+                      <Copy className="h-3.5 w-3.5 shrink-0" />
                       <span>Salin Email</span>
                     </>
                   )}
@@ -158,10 +158,10 @@ export function ContactSection() {
 
                 <a
                   href={`mailto:${PROFILE_DATA.email}`}
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#020207] px-5 py-2.5 text-xs font-bold text-white transition-all hover:bg-[#140F3F] sm:flex-none dark:bg-[#4F39F6] dark:hover:bg-[#6350FF]"
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#020207] px-3.5 py-2.5 text-xs font-bold text-white transition-all hover:bg-[#140F3F] sm:flex-none sm:px-5 dark:bg-[#4F39F6] dark:hover:bg-[#6350FF]"
                 >
                   <span>Kirim Email</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
                 </a>
               </div>
             </div>
