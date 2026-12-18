@@ -4,7 +4,7 @@ export function ProjectPromptSection() {
   return (
     <section
       id="project-prompt"
-      className="flex min-h-[38vh] items-center justify-center bg-[#FAFAFA] px-6 py-20 transition-colors duration-300 sm:py-28 dark:bg-[#070B16]"
+      className="flex min-h-[38vh] items-center justify-center px-6 py-20 transition-colors duration-300 sm:py-28"
     >
       <motion.p
         initial={{ opacity: 0, y: 18 }}

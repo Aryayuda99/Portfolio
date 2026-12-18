@@ -241,7 +241,13 @@ function PortfolioShell() {
         : undefined;
 
   return (
-    <div className="relative min-h-screen bg-[#FAFAFA] text-[#0F172B] transition-colors duration-300 dark:bg-[#070B16] dark:text-slate-100">
+    <div className="relative min-h-screen bg-[#F4F6FB] text-[#0F172B] transition-colors duration-300 dark:bg-[#060A15] dark:text-slate-100">
+      {/* Lightweight GPU-Friendly Ambient Liquid Glass Backdrop (No Blur Filters) */}
+      <div
+        aria-hidden="true"
+        className="ambient-glass-bg pointer-events-none fixed inset-0 z-0"
+      />
+
       <FloatingNavRail
         forcedActiveId={forcedActiveNavId}
         onNavigate={handleNavigate}
@@ -249,7 +255,7 @@ function PortfolioShell() {
         onToggleTheme={toggleTheme}
       />
 
-      <main>
+      <main className="relative z-10">
         {route.page === 'tech-stack' ? (
           <Suspense
             fallback={
@@ -324,13 +330,15 @@ function PortfolioShell() {
         )}
       </main>
 
-      <LazySection
-        id="footer-shell"
-        minHeightClass="min-h-[88px]"
-        forceLoad={route.page !== 'home' || loadedUpToIndex >= 4}
-      >
-        <Footer />
-      </LazySection>
+      <div className="relative z-10">
+        <LazySection
+          id="footer-shell"
+          minHeightClass="min-h-[88px]"
+          forceLoad={route.page !== 'home' || loadedUpToIndex >= 4}
+        >
+          <Footer />
+        </LazySection>
+      </div>
     </div>
   );
 }

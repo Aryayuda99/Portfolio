@@ -66,27 +66,133 @@ body {
   color: transparent;
 }
 
+/* Zero-blur-filter layered radial aura backdrop (GPU friendly) */
+.ambient-glass-bg {
+  background-image:
+    radial-gradient(620px circle at 8% 4%, rgba(79, 57, 246, 0.11), transparent 62%),
+    radial-gradient(640px circle at 92% 32%, rgba(56, 189, 248, 0.12), transparent 62%),
+    radial-gradient(560px circle at 22% 68%, rgba(168, 85, 247, 0.09), transparent 64%),
+    radial-gradient(600px circle at 84% 94%, rgba(99, 102, 241, 0.1), transparent 64%);
+}
+
+.dark .ambient-glass-bg {
+  background-image:
+    radial-gradient(620px circle at 8% 4%, rgba(79, 57, 246, 0.2), transparent 62%),
+    radial-gradient(640px circle at 92% 32%, rgba(56, 189, 248, 0.12), transparent 62%),
+    radial-gradient(560px circle at 22% 68%, rgba(124, 58, 237, 0.15), transparent 64%),
+    radial-gradient(600px circle at 84% 94%, rgba(79, 57, 246, 0.18), transparent 64%);
+}
+
+/* Liquid Glass Elevated Card */
 .card-elevated {
-  background-color: var(--color-surface);
+  position: relative;
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
   box-shadow: var(--shadow-card);
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
 }
 
 .card-elevated-hover {
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .card-elevated-hover:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
   box-shadow: var(--shadow-card-hover);
 }
 
 .rail-surface {
-  background-color: var(--color-surface-elevated);
+  background: var(--glass-bg);
   box-shadow: var(--shadow-rail);
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
 }
 
+/* Translucent glass pill without nested backdrop-filter for silky marquee/list scrolling */
 .pill-surface {
-  background-color: var(--color-surface);
+  background: var(--glass-pill-bg);
+  border-color: var(--glass-pill-border);
   box-shadow: var(--shadow-pill);
+}
+
+/* Reusable Liquid Glass Controls (Buttons, Tabs, Chips, Media Wells) */
+.glass-control {
+  background: var(--glass-pill-bg);
+  border: 1px solid var(--glass-pill-border);
+  box-shadow: var(--shadow-pill);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  transition: background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.25s ease;
+}
+
+.glass-control:hover {
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.glass-well {
+  background: rgba(255, 255, 255, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px) saturate(135%);
+  -webkit-backdrop-filter: blur(10px) saturate(135%);
+}
+
+.dark .glass-well {
+  background: rgba(11, 18, 38, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 767px) {
+  .card-elevated,
+  .rail-surface {
+    backdrop-filter: blur(10px) saturate(135%);
+    -webkit-backdrop-filter: blur(10px) saturate(135%);
+  }
+
+  .glass-well,
+  .glass-control {
+    backdrop-filter: blur(8px) saturate(130%);
+    -webkit-backdrop-filter: blur(8px) saturate(130%);
+  }
+}
+
+/* Cursor-following Liquid Glass specular light sheen */
+.glass-glint {
+  background: radial-gradient(
+    240px circle at var(--glass-mx, 50%) var(--glass-my, 50%),
+    rgba(79, 57, 246, 0.14),
+    rgba(255, 255, 255, 0.65) 45%,
+    transparent 74%
+  );
+}
+
+.dark .glass-glint {
+  background: radial-gradient(
+    240px circle at var(--glass-mx, 50%) var(--glass-my, 50%),
+    rgba(139, 124, 255, 0.24),
+    rgba(255, 255, 255, 0.06) 45%,
+    transparent 74%
+  );
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @keyframes marquee-left {

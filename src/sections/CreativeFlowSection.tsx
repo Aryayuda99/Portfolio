@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -14,8 +14,17 @@ import type {
   CreativeFlowProject,
 } from '../types/portfolio';
 
+function updateGlassGlint(e: MouseEvent<HTMLElement>) {
+  const rect = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty('--glass-mx', `${e.clientX - rect.left}px`);
+  e.currentTarget.style.setProperty('--glass-my', `${e.clientY - rect.top}px`);
+}
+
 export function CreativeFlowSection() {
   const [activeTab, setActiveTab] = useState<CreativeFlowCategoryId>('web-dev');
+  const [hoveredTab, setHoveredTab] = useState<CreativeFlowCategoryId | null>(
+    null
+  );
   const [selectedProject, setSelectedProject] =
     useState<CreativeFlowProject | null>(null);
 
@@ -77,21 +86,34 @@ export function CreativeFlowSection() {
           </h2>
         </motion.div>
 
-        {/* Recessed Segmented Control */}
+        {/* Liquid Glass Segmented Control with Sliding Hover Pill & Specular Glint */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-10 flex justify-center sm:mt-12"
+          className="mt-10 flex w-full justify-center sm:mt-12"
         >
           <div
             role="tablist"
             aria-label="Kategori Creative Flow"
-            className="inline-flex max-w-full flex-wrap items-center justify-center gap-1 rounded-2xl border border-slate-200/80 bg-[#EFF2F7] p-1.5 dark:border-white/10 dark:bg-[#131B31]"
+            onMouseMove={updateGlassGlint}
+            onMouseLeave={() => setHoveredTab(null)}
+            className="glass-well group/tabs relative inline-flex w-full max-w-full flex-wrap items-center justify-center gap-1.5 overflow-hidden rounded-[24px] p-2 shadow-[inset_0_1px_1px_rgba(255,255,255,0.85),0_12px_28px_-12px_rgba(15,23,43,0.12)] transition-all duration-300 hover:border-white/90 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_18px_36px_-12px_rgba(79,57,246,0.16)] sm:w-auto lg:flex-nowrap lg:gap-1 lg:rounded-full lg:p-1.5 dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.12),0_14px_32px_-12px_rgba(0,0,0,0.55)] dark:hover:border-white/20"
           >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/90 to-transparent opacity-80 dark:via-white/25"
+            />
+            <span
+              aria-hidden="true"
+              className="glass-glint pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover/tabs:opacity-100"
+            />
+
             {CREATIVE_FLOW_CATEGORIES.map((category) => {
               const isSelected = category.id === activeTab;
+              const isHovered = hoveredTab === category.id && !isSelected;
+
               return (
                 <button
                   key={category.id}
@@ -99,12 +121,28 @@ export function CreativeFlowSection() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => handleChangeTab(category.id)}
-                  className={`relative inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition-colors duration-200 sm:text-[13px] cursor-pointer ${
+                  onMouseEnter={() => setHoveredTab(category.id)}
+                  onFocus={() => setHoveredTab(category.id)}
+                  onBlur={() => setHoveredTab(null)}
+                  className={`relative z-10 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold transition-colors duration-200 sm:gap-2 sm:px-4 sm:py-2.5 sm:text-[13px] cursor-pointer ${
                     isSelected
-                      ? 'text-[#4F39F6] dark:text-[#A598FF]'
-                      : 'text-[#475569] hover:text-[#0F172B] dark:text-slate-300 dark:hover:text-white'
+                      ? 'text-white dark:text-[#020207]'
+                      : isHovered
+                        ? 'text-[#4F39F6] dark:text-[#C2B8FF]'
+                        : 'text-[#475569] dark:text-slate-300'
                   }`}
                 >
+                  {isHovered && (
+                    <motion.span
+                      layoutId="creativeFlowHoverTab"
+                      transition={{
+                        type: 'spring',
+                        stiffness: 420,
+                        damping: 34,
+                      }}
+                      className="absolute inset-0 rounded-full border border-white/75 bg-[#4F39F6]/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] backdrop-blur-md dark:border-white/15 dark:bg-white/10 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
+                    />
+                  )}
                   {isSelected && (
                     <motion.span
                       layoutId="creativeFlowActiveTab"
@@ -113,15 +151,17 @@ export function CreativeFlowSection() {
                         stiffness: 400,
                         damping: 32,
                       }}
-                      className="absolute inset-0 rounded-xl bg-white shadow-[0_4px_14px_-4px_rgba(15,23,43,0.12)] dark:bg-[#1E2947]"
+                      className="absolute inset-0 rounded-full bg-[#020207] shadow-[0_6px_16px_-6px_rgba(2,2,7,0.45)] dark:bg-white dark:shadow-[0_6px_16px_-6px_rgba(255,255,255,0.35)]"
                     />
                   )}
                   <span className="relative z-10">{category.label}</span>
                   <span
-                    className={`relative z-10 inline-flex h-5 min-w-5 items-center justify-center rounded-md px-1.5 font-mono text-[10px] font-bold transition-colors ${
+                    className={`relative z-10 inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 font-mono text-[10px] font-bold transition-colors ${
                       isSelected
-                        ? 'bg-[#4F39F6]/10 text-[#4F39F6] dark:bg-[#8B7CFF]/20 dark:text-[#C2B8FF]'
-                        : 'bg-slate-200/80 text-slate-500 dark:bg-white/10 dark:text-slate-400'
+                        ? 'bg-white/20 text-white dark:bg-[#020207]/15 dark:text-[#020207]'
+                        : isHovered
+                          ? 'bg-[#4F39F6]/12 text-[#4F39F6] dark:bg-[#8B7CFF]/20 dark:text-[#C2B8FF]'
+                          : 'bg-slate-200/75 text-slate-500 dark:bg-white/10 dark:text-slate-400'
                     }`}
                   >
                     {category.projects.length}
@@ -148,7 +188,7 @@ export function CreativeFlowSection() {
                   <button
                     type="button"
                     onClick={() => setSelectedProject(null)}
-                    className="inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white px-4 py-2 text-xs font-bold text-[#140F3F] shadow-sm transition-all duration-200 hover:-translate-x-0.5 hover:border-[#4F39F6]/40 hover:text-[#4F39F6] dark:border-white/15 dark:bg-[#0F1629] dark:text-slate-100 dark:hover:border-[#8B7CFF]/50 dark:hover:text-[#A598FF] cursor-pointer"
+                    className="glass-control inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold text-[#140F3F] hover:-translate-x-0.5 hover:text-[#4F39F6] dark:text-slate-100 dark:hover:text-[#A598FF] cursor-pointer"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" />
                     <span>Kembali ke {currentCategory.label}</span>
@@ -156,8 +196,19 @@ export function CreativeFlowSection() {
                 </div>
 
                 {/* Output-Style Two-Column Showcase Card */}
-                <div className="card-elevated rounded-[28px] border border-slate-100/90 p-6 sm:p-9 dark:border-white/10">
-                  <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.05fr_1.25fr] lg:items-start">
+                <div
+                  onMouseMove={updateGlassGlint}
+                  className="card-elevated group/detail relative overflow-hidden rounded-[28px] border p-6 sm:p-9"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/90 to-transparent opacity-80 dark:via-white/25"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="glass-glint pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover/detail:opacity-100"
+                  />
+                  <div className="relative z-10 grid grid-cols-1 gap-8 lg:grid-cols-[1.05fr_1.25fr] lg:items-start">
                     {/* Left Column: Metadata, Title, Description, Deliverables */}
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
@@ -210,7 +261,7 @@ export function CreativeFlowSection() {
                         </div>
                       )}
 
-                      <div className="mt-6 border-t border-slate-100 pt-5 dark:border-white/10">
+                      <div className="mt-6 border-t border-slate-200/60 pt-5 dark:border-white/10">
                         <div className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#1B1464] dark:text-[#A598FF]">
                           <Code2 className="h-4 w-4 text-[#4F39F6] dark:text-[#8B7CFF]" />
                           <span>Tech Stack</span>
@@ -220,7 +271,7 @@ export function CreativeFlowSection() {
                           {selectedProject.techStack.map((tech) => (
                             <span
                               key={tech}
-                              className="inline-flex items-center rounded-lg border border-[#4F39F6]/30 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#140F3F] dark:border-[#8B7CFF]/35 dark:bg-[#161F38] dark:text-slate-100"
+                              className="pill-surface inline-flex items-center rounded-lg border px-3.5 py-1.5 text-xs font-semibold text-[#140F3F] dark:text-slate-100"
                             >
                               {tech}
                             </span>
@@ -239,9 +290,9 @@ export function CreativeFlowSection() {
                             : 'w-full'
                       }
                     >
-                      <div className="overflow-hidden rounded-2xl border border-slate-100 bg-[#F8FAFC] p-2.5 dark:border-white/10 dark:bg-[#141D35]">
+                      <div className="glass-well overflow-hidden rounded-2xl p-2.5">
                         <div
-                          className={`relative w-full overflow-hidden rounded-xl bg-white dark:bg-[#0B1120] ${
+                          className={`relative w-full overflow-hidden rounded-xl bg-white/85 dark:bg-[#0B1120]/85 ${
                             selectedProject.aspectClass === 'landscape'
                               ? 'aspect-[19/10]'
                               : selectedProject.aspectClass === 'square'
@@ -299,7 +350,7 @@ export function CreativeFlowSection() {
                 transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
               >
                 {currentCategory.projects.length === 0 ? (
-                  <div className="mx-auto flex max-w-[460px] flex-col items-center justify-center rounded-[24px] border border-dashed border-slate-200 bg-white/80 px-8 py-14 text-center dark:border-white/15 dark:bg-[#0F1629]/70">
+                  <div className="card-elevated mx-auto flex max-w-[460px] flex-col items-center justify-center rounded-[24px] border px-8 py-14 text-center">
                     <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#4F39F6]/10 text-[#4F39F6] dark:bg-[#8B7CFF]/15 dark:text-[#A598FF]">
                       <BarChart3 className="h-6 w-6" />
                     </div>
@@ -331,25 +382,34 @@ export function CreativeFlowSection() {
                           key={project.id}
                           type="button"
                           onClick={() => setSelectedProject(project)}
-                          className="card-elevated card-elevated-hover group flex h-full flex-col overflow-hidden rounded-[22px] border border-slate-100/90 p-3 text-left dark:border-white/10 cursor-pointer"
+                          onMouseMove={updateGlassGlint}
+                          className="card-elevated card-elevated-hover group relative flex h-full flex-col overflow-hidden rounded-[22px] border p-3 text-left hover:-translate-y-1 cursor-pointer"
                         >
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-x-0 top-0 z-10 h-px bg-gradient-to-r from-transparent via-white/90 to-transparent opacity-75 transition-opacity duration-300 group-hover:opacity-100 dark:via-white/30"
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="glass-glint pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                          />
+
                           <div
-                            className={`relative w-full shrink-0 overflow-hidden rounded-2xl bg-[#F8FAFC] ring-1 ring-slate-100 dark:bg-[#0B1120] dark:ring-white/10 ${frameAspectClass}`}
+                            className={`glass-well relative z-10 w-full shrink-0 overflow-hidden rounded-2xl ${frameAspectClass}`}
                           >
                             <img
                               src={project.imageSrc}
                               alt={project.title}
-                              loading="lazy"
                               decoding="async"
                               className={`h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] ${imageFitClass}`}
                             />
 
-                            <span className="pointer-events-none absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-[#140F3F] opacity-0 shadow-sm transition-opacity duration-200 group-hover:opacity-100 dark:bg-[#0F1629]/90 dark:text-white">
+                            <span className="pointer-events-none absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full border border-white/80 bg-white/75 text-[#140F3F] opacity-0 shadow-sm backdrop-blur-md transition-all duration-200 group-hover:scale-105 group-hover:opacity-100 dark:border-white/20 dark:bg-[#0F1629]/75 dark:text-white">
                               <Maximize2 className="h-3.5 w-3.5" />
                             </span>
                           </div>
 
-                          <div className="flex flex-1 flex-col px-1.5 pt-3 pb-1">
+                          <div className="relative z-10 flex flex-1 flex-col px-1.5 pt-3 pb-1">
                             <h3 className="text-sm font-bold tracking-tight text-[#140F3F] transition-colors group-hover:text-[#4F39F6] dark:text-white dark:group-hover:text-[#A598FF]">
                               {project.title}
                             </h3>
