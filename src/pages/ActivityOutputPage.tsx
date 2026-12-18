@@ -52,7 +52,7 @@ export function ActivityOutputPage({
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white px-4 py-2 text-xs font-bold text-[#140F3F] shadow-sm transition-all duration-200 hover:-translate-x-0.5 hover:border-[#4F39F6]/40 hover:text-[#4F39F6] dark:border-white/15 dark:bg-[#0F1629] dark:text-slate-100 dark:hover:border-[#8B7CFF]/50 dark:hover:text-[#A598FF] cursor-pointer"
+            className="glass-control inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold text-[#140F3F] hover:-translate-x-0.5 hover:text-[#4F39F6] dark:text-slate-100 dark:hover:text-[#A598FF] cursor-pointer"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Kembali ke Activities</span>
@@ -65,7 +65,7 @@ export function ActivityOutputPage({
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="card-elevated rounded-[28px] border border-slate-100/90 p-6 sm:p-9 dark:border-white/10"
+          className="card-elevated rounded-[28px] border p-6 sm:p-9"
         >
           {/* Two-Column Output Layout */}
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.05fr_1.25fr] lg:items-start">
@@ -112,14 +112,14 @@ export function ActivityOutputPage({
                 </ul>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-5 dark:border-white/10">
+              <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-slate-200/60 pt-5 dark:border-white/10">
                 <span className="mr-1 text-[11px] font-bold uppercase tracking-[0.1em] text-slate-400">
                   {selectedActivity.teamCount} •
                 </span>
                 {selectedActivity.techStack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-full border border-[#4F39F6]/20 bg-white px-3 py-1 text-[11px] font-semibold text-[#140F3F] dark:border-[#8B7CFF]/25 dark:bg-[#161F38] dark:text-slate-200"
+                    className="pill-surface rounded-full border px-3 py-1 text-[11px] font-semibold text-[#140F3F] dark:text-slate-200"
                   >
                     {tech}
                   </span>
@@ -145,10 +145,10 @@ export function ActivityOutputPage({
                       key={mIdx}
                       type="button"
                       onClick={() => setPreviewMedia(media)}
-                      className="group overflow-hidden rounded-2xl border border-slate-100 bg-[#F8FAFC] p-2.5 text-left transition-all hover:border-[#4F39F6]/30 hover:shadow-md dark:border-white/10 dark:bg-[#141D35] dark:hover:border-[#8B7CFF]/45 cursor-pointer"
+                      className="glass-well group overflow-hidden rounded-2xl p-2.5 text-left transition-all hover:border-[#4F39F6]/30 hover:shadow-md dark:hover:border-[#8B7CFF]/45 cursor-pointer"
                     >
                       <div
-                        className={`relative w-full overflow-hidden rounded-xl bg-white dark:bg-[#0B1120] ${
+                        className={`relative w-full overflow-hidden rounded-xl bg-white/85 dark:bg-[#0B1120]/85 ${
                           media.aspectClass === 'landscape'
                             ? 'aspect-[19/10]'
                             : 'aspect-[4/4.6]'
@@ -178,7 +178,7 @@ export function ActivityOutputPage({
                   ))}
                 </div>
               ) : (
-                <div className="rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-6 dark:border-white/10 dark:bg-[#141D35]">
+                <div className="glass-well rounded-2xl p-6">
                   <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.1em] text-[#4F39F6] dark:text-[#A598FF]">
                     <Layers className="h-4 w-4" />
                     <span>Arsitektur Modul Terintegrasi</span>
@@ -191,7 +191,7 @@ export function ActivityOutputPage({
                     {SIMRS_MODULES.map((mod) => (
                       <div
                         key={mod}
-                        className="flex items-center gap-2 rounded-xl border border-slate-200/70 bg-white px-3.5 py-2.5 text-xs font-semibold text-[#140F3F] dark:border-white/10 dark:bg-[#0F1629] dark:text-slate-200"
+                        className="pill-surface flex items-center gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-semibold text-[#140F3F] dark:text-slate-200"
                       >
                         <span className="h-1.5 w-1.5 rounded-full bg-[#4F39F6] dark:bg-[#8B7CFF]" />
                         <span>{mod}</span>

@@ -57,7 +57,7 @@ export function HeroSection() {
                   target={social.id === 'email' ? undefined : '_blank'}
                   rel={social.id === 'email' ? undefined : 'noopener noreferrer'}
                   aria-label={social.label}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg text-[#475569] transition-all duration-200 hover:-translate-y-0.5 hover:text-[#4F39F6] dark:text-slate-300 dark:hover:text-[#8B7CFF]"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-transparent text-[#475569] transition-all duration-200 hover:-translate-y-0.5 hover:border-white/80 hover:bg-white/65 hover:text-[#4F39F6] hover:shadow-xs hover:backdrop-blur-md dark:text-slate-300 dark:hover:border-white/15 dark:hover:bg-white/10 dark:hover:text-[#A598FF]"
                 >
                   <SocialIcon platform={social.id} className="h-[18px] w-[18px]" />
                 </a>
@@ -93,7 +93,7 @@ export function HeroSection() {
               <button
                 type="button"
                 onClick={() => scrollTo(PROFILE_DATA.secondaryCtaTarget)}
-                className="group inline-flex items-center gap-2 rounded-full border border-[#020207] bg-white px-6 py-3 text-xs font-bold text-[#020207] transition-all duration-250 hover:-translate-y-0.5 hover:bg-[#020207] hover:text-white sm:px-7 sm:py-3.5 sm:text-sm dark:border-white/25 dark:bg-transparent dark:text-white dark:hover:bg-white dark:hover:text-[#020207] cursor-pointer"
+                className="glass-control group inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-bold text-[#020207] hover:-translate-y-0.5 hover:bg-white/85 hover:text-[#4F39F6] sm:px-7 sm:py-3.5 sm:text-sm dark:text-white dark:hover:bg-white/15 dark:hover:text-[#C2B8FF] cursor-pointer"
               >
                 <span>{PROFILE_DATA.secondaryCtaLabel}</span>
                 <ChevronRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />

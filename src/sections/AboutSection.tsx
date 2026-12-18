@@ -41,11 +41,11 @@ export function AboutSection({ onOpenTechStack }: AboutSectionProps) {
             </div>
           </div>
 
-          {/* Row 1 Right: Dark Navy Card with Live Coding Animation */}
+          {/* Row 1 Right: Smoked Dark Liquid Glass Card with Live Coding Animation */}
           <motion.div
             whileHover={{ y: -4 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="min-w-0 overflow-hidden rounded-[28px] bg-[#0B132B] shadow-[0_24px_60px_-16px_rgba(11,19,43,0.28)] dark:border dark:border-white/10 lg:col-span-5"
+            className="min-w-0 overflow-hidden rounded-[28px] border border-white/20 bg-[#0B132B]/85 shadow-[inset_0_1px_1px_rgba(255,255,255,0.18),0_24px_60px_-16px_rgba(11,19,43,0.34)] backdrop-blur-xl backdrop-saturate-150 dark:border-white/15 dark:bg-[#0B132B]/75 lg:col-span-5"
           >
             <CodeTypingShowcase />
           </motion.div>
@@ -83,7 +83,7 @@ export function AboutSection({ onOpenTechStack }: AboutSectionProps) {
                         {doubledItems.map((item, itemIdx) => (
                           <span
                             key={`${item.id}-${itemIdx}`}
-                            className="pill-surface inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-slate-100 px-3.5 text-[13px] font-semibold text-[#140F3F] whitespace-nowrap dark:border-white/10 dark:text-slate-100"
+                            className="pill-surface inline-flex h-10 shrink-0 items-center gap-2 rounded-full border px-3.5 text-[13px] font-semibold text-[#140F3F] whitespace-nowrap dark:text-slate-100"
                           >
                             <TechStackIcon id={item.id} className="h-4.5 w-4.5 shrink-0" />
                             <span>{item.name}</span>

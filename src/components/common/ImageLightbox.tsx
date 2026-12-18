@@ -36,7 +36,7 @@ export function ImageLightbox({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B132B]/70 p-4 backdrop-blur-sm sm:p-8"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B132B]/55 p-4 backdrop-blur-md sm:p-8"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.94, y: 12 }}
@@ -44,7 +44,7 @@ export function ImageLightbox({
             exit={{ opacity: 0, scale: 0.94, y: 12 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-4xl overflow-hidden rounded-[26px] border border-slate-100 bg-white p-4 shadow-2xl sm:p-6 dark:border-white/10 dark:bg-[#0F1629]"
+            className="card-elevated relative w-full max-w-4xl overflow-hidden rounded-[26px] border p-4 shadow-2xl sm:p-6"
           >
             <div className="mb-3 flex items-center justify-between gap-4">
               <div>
@@ -73,7 +73,7 @@ export function ImageLightbox({
               </button>
             </div>
 
-            <div className="flex max-h-[72vh] items-center justify-center overflow-hidden rounded-2xl bg-[#F8FAFC] p-2 ring-1 ring-slate-100 dark:bg-[#070B16] dark:ring-white/10">
+            <div className="glass-well flex max-h-[72vh] items-center justify-center overflow-hidden rounded-2xl p-2">
               <img
                 src={imageSrc}
                 alt={title}

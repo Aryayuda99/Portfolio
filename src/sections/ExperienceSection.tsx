@@ -85,7 +85,7 @@ export function ExperienceSection({
                   {/* Timeline center node dot */}
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute top-1/2 left-1/2 z-10 hidden h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#020207] ring-4 ring-[#FAFAFA] dark:bg-[#8B7CFF] dark:ring-[#070B16] lg:block"
+                    className="pointer-events-none absolute top-1/2 left-1/2 z-10 hidden h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#020207] ring-4 ring-white/75 backdrop-blur-sm dark:bg-[#8B7CFF] dark:ring-[#060A15]/80 lg:block"
                   />
 
                   <article
@@ -99,7 +99,7 @@ export function ExperienceSection({
                       }
                     }}
                     aria-label={`Lihat halaman output proyek ${item.projectName}`}
-                    className={`card-elevated card-elevated-hover group cursor-pointer rounded-[26px] border border-slate-100/90 p-6 transition-all hover:border-[#4F39F6]/30 sm:p-8 dark:border-white/10 dark:hover:border-[#8B7CFF]/45 ${
+                    className={`card-elevated card-elevated-hover group cursor-pointer rounded-[26px] border p-6 hover:-translate-y-1 sm:p-8 ${
                       isRight ? 'lg:col-start-2 lg:text-right' : 'lg:col-start-1'
                     }`}
                   >
@@ -167,7 +167,7 @@ export function ExperienceSection({
                         {item.techStack.map((tech) => (
                           <span
                             key={tech}
-                            className="inline-flex items-center rounded-full border border-[#4F39F6]/20 bg-white px-3 py-1 text-[11px] font-semibold text-[#140F3F] dark:border-[#8B7CFF]/25 dark:bg-[#161F38] dark:text-slate-200"
+                            className="pill-surface inline-flex items-center rounded-full border px-3 py-1 text-[11px] font-semibold text-[#140F3F] dark:text-slate-200"
                           >
                             {tech}
                           </span>
@@ -187,7 +187,7 @@ export function ExperienceSection({
             <button
               type="button"
               onClick={handleToggleShowAll}
-              className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-6 py-2.5 text-xs font-bold text-[#140F3F] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#4F39F6]/40 hover:text-[#4F39F6] dark:border-white/15 dark:bg-[#0F1629] dark:text-slate-100 dark:hover:border-[#8B7CFF]/50 dark:hover:text-[#A598FF] cursor-pointer"
+              className="glass-control inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs font-bold text-[#140F3F] hover:-translate-y-0.5 hover:text-[#4F39F6] dark:text-slate-100 dark:hover:text-[#A598FF] cursor-pointer"
             >
               <span>{showAll ? 'Show Less' : 'Show More'}</span>
               {showAll ? (
